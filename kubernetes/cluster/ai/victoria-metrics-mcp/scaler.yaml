@@ -17,15 +17,8 @@ spec:
       targetValue: 1
       window: 1m
   coldStart:
-    placeholder:
-      response:
-        bodyFromConfigMap:
-          name: victoria-metrics-mcp-cold-start-placeholder
-          key: index.html
-        headers:
-          Content-Type: text/html; charset=utf-8
-          Refresh: "5"
-        statusCode: 503
+    maxPendingRequests: 10
+    overflow: Reject
   # timeouts:
   #   readiness: 30s
 ---
