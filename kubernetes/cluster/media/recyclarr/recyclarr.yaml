@@ -59,8 +59,8 @@ spec:
             httpGet:
               path: /livez
               port: management
-            periodSeconds: 2
-            failureThreshold: 150
+            periodSeconds: 5
+            failureThreshold: 5
           livenessProbe:
             httpGet:
               path: /livez
