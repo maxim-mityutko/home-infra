@@ -96,6 +96,7 @@ The current wave plan was created with these criteria:
 | bento-pdf | 11 | Light extras wave. |
 | cloud-beaver | 11 | Light extras wave. |
 | it-tools | 11 | Light extras wave. |
+| mazanoke | 11 | Light extras wave. |
 | pairdrop | 11 | Light extras wave. |
 | x-extras-shared | 11 | Light extras wave with shared resources. |
 | code-server | 12 | Heavier/stateful extras wave. |
@@ -125,6 +126,7 @@ The current wave plan was created with these criteria:
 | unpackerr | 16 | Media automation wave after download/Servarr apps. |
 | stash | 17 | Single heavy media wave. |
 | filebrowser | 18 | Privacy wave. |
+| ignis | 18 | Privacy wave. |
 | immich | 18 | Privacy wave; heavier by declared resources but still okay within this group. |
 | invidious | 18 | Privacy wave. |
 | karakeep | 18 | Privacy wave; heavier by declared resources but still okay within this group. |

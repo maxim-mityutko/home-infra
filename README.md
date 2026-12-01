@@ -1,6 +1,6 @@
 # Home Infrastructure
 
-[![k8s](https://img.shields.io/badge/MicroK8s-v1.35.0-black?style=flat-square)](https://k8s.io/)
+[![k8s](https://img.shields.io/badge/MicroK8s-v1.35.5-black?style=flat-square)](https://k8s.io/)
 [![GitHub last commit](https://img.shields.io/github/last-commit/maxim-mityutko/home-infra/main?style=flat-square)](https://github.com/maxim-mityutko/home-infra/commits/main)
 
 ## Notes
@@ -41,7 +41,7 @@ the parent application with [/kubernetes/app-of-apps.yaml](./kubernetes/app-of-a
     5. (NAS) HDD Seagate IronWolf Pro NAS 12TB x3
   * Virtual Machines:
     * (NAS) TrueNAS Scale with 4 CPUs, 8GB RAM and extension cards (1) and (2) as direct passthrough and SSD (4) and HDD (5) in ZFS pulls for storage
-    * (Master) Ubuntu Server with 2 CPUs and 8GB RAM x2
+    * (Master) Ubuntu Server with 2 CPUs and 8GB RAM x1
     * (Worker) Ubuntu Server with 4 CPUs and 8GB RAM
     * (Worker) Ubuntu Server with 6 CPUs and 16GB RAM
   * KVM: [SiPeed NanoKVM-PCIe-PoE](https://sipeed.com/nanokvm/pcie)
@@ -49,7 +49,7 @@ the parent application with [/kubernetes/app-of-apps.yaml](./kubernetes/app-of-a
   * Raspberry Pi CM4 8GB + WD Blue SN550 500GB
   * Raspberry Pi CM4 8GB + WD Red SN700 500GB
   * Raspberry Pi CM5 8GB + Crucial P310 500GB
-  * Raspberry PI CM- x 1 (in reserve)
+  * Raspberry Pi CM5 8GB + Crucial P310 500GB
 * ProxMox VE Host (Sandbox):  
   * HP 800G2 Mini
     * CPU Intel i7-6700
@@ -65,7 +65,7 @@ the parent application with [/kubernetes/app-of-apps.yaml](./kubernetes/app-of-a
 
 ### Microk8s
 
-Base node prep can be run with `node/01-initial-node-setup.sh`; see
+Base node prep can be run with `scripts/node/01-initial-node-setup.sh`; see
 [`readme/bootstrap-node.md`](readme/bootstrap-node.md) for the node bootstrap
 runbook.
 
@@ -89,7 +89,7 @@ runbook.
 | **Multus**                    | A CNI meta-plugin for multi-homed pods in Kubernetes                                                                                                                                                                  |     [repo](https://github.com/k8snetworkplumbingwg/multus-cni)<br>[docs](https://github.com/k8snetworkplumbingwg/multus-cni/blob/master/docs/configuration.md)     |                     [docker](https://github.com/k8snetworkplumbingwg/multus-cni/pkgs/container/multus-cni)                      |
 | **NFS Subdir Provisioner**    | Automatic provisioning of PVs via PVCs                                                                                                                                                                                |                                             [repo](https://github.com/kubernetes-sigs/nfs-subdir-external-provisioner)                                             |                                                                                                                                 |
 | **Node Feature Discovery**    | Node feature discovery for Kubernetes                                                                                                                                                                                 | [repo](https://github.com/kubernetes-sigs/node-feature-discovery)<br>[docs](https://kubernetes-sigs.github.io/node-feature-discovery/v0.18/get-started/index.html) | [helm](https://github.com/kubernetes-sigs/node-feature-discovery/blob/v0.18.2/deployment/helm/node-feature-discovery/README.md) |
-| **OpenEBS**                   | A popular & widely deployed Open Source Container Native Storage platform for Stateful Persistent Applications on Kubernetes                                                                                          |                                     [repo](https://github.com/openebs/openebs/tree/v4.3.3)<br>[docs](https://openebs.io/docs/)                                     |                             [helm](https://github.com/openebs/openebs/blob/v4.3.3/charts/README.md)                             |
+| **OpenEBS**                   | A popular & widely deployed Open Source Container Native Storage platform for Stateful Persistent Applications on Kubernetes                                                                                          |                                     [repo](https://github.com/openebs/openebs/tree/v4.6.0)<br>[docs](https://openebs.io/docs/)                                     |                             [helm](https://github.com/openebs/openebs/blob/v4.6.0/charts/README.md)                             |
 | **Redis**                     | In-memory database that persists on disk                                                                                                                                                                              |                                                               [repo](https://github.com/redis/redis)                                                               |                           [helm](https://github.com/bitnami/charts/blob/main/bitnami/redis/README.md)                           |
 | **RustFS**                    | RustFS is an open-source, S3-compatible high-performance object storage                                                                                                                                               |                                     [repo](https://github.com/rustfs/rustfs/)<br>[docs](https://docs.rustfs.com/installation/)                                     |                                     [helm](https://github.com/rustfs/rustfs/tree/main/helm)                                     |
 | **Sealed Secrets**            | A Kubernetes controller and tool for one-way encrypted Secrets                                                                                                                                                        |                                                       [repo](https://github.com/bitnami/sealed-secrets)                                                       |                                      [helm](https://github.com/bitnami/sealed-secrets/tree/main/helm/sealed-secrets)                                      |
@@ -145,6 +145,7 @@ runbook.
 | **Gitea**        | Lightweight and easy to use version control system                                                                                                                         |            [repo](https://github.com/go-gitea/gitea)<br>[docs](https://docs.gitea.com)            |                 [helm](https://gitea.com/gitea/helm-chart)                 |
 | **PairDrop**     | Transfer files cross-platform. No setup, no signup                                                                                                                         |                        [repo](https://github.com/schlagmichdoch/PairDrop)                         |          [docker](https://github.com/schlagmichdoch/PairDrop/pkgs/container/pairdrop)          |
 | **BentoPDF** | Privacy first PDF toolkit                                                                                  |  [repo](https://github.com/alam00000/bentopdf)   |        [docker](https://github.com/alam00000/bentopdf/pkgs/container/bentopdf-simple)        |
+| **Mazanoke** | Privacy-first image optimizer that performs conversions and compression in the browser | [repo](https://github.com/civilblur/mazanoke)<br>[docs](https://github.com/civilblur/mazanoke#readme) | [docker](https://github.com/civilblur/mazanoke/pkgs/container/mazanoke) |
 | **KEDA** | KEDA is a Kubernetes-based Event Driven Autoscaling component | [repo](https://github.com/kedacore/keda)<br>[docs](https://keda.sh/docs/latest/) | [helm](https://github.com/kedacore/charts) |
 | | **http-add-on** - Add-on for KEDA to scale HTTP workloads | [repo](https://github.com/kedacore/http-add-on)<br>[docs](https://kedacore.github.io/http-add-on/) | [helm](https://github.com/kedacore/charts/blob/main/http-add-on/README.md) |
 
@@ -155,6 +156,7 @@ runbook.
 | **Tuya Gateway**   | Lightweight gateway for Tuya / Smartlife                                        |                     [repo](https://github.com/maxim-mityutko/tuya-gateway)                     |            [docker](https://hub.docker.com/r/beerhead/tuya-gateway)            |
 | **Home Assistant** | Central control system for smart home with a focus on local control and privacy | [docs](https://www.home-assistant.io/docs/)<br/>[repo](https://github.com/home-assistant/core) | [docker](https://github.com/home-assistant/core/pkgs/container/home-assistant) |
 | **Mosquitto**      | An open source MQTT broker                                                      | [docs](https://mosquitto.org/documentation/)<br/>[repo](https://github.com/eclipse/mosquitto)  |              [docker](https://hub.docker.com/_/eclipse-mosquitto)              |
+| **Grott**          | Growatt proxy that publishes inverter telemetry to MQTT                         | [repo](https://github.com/johanmeijer/grott)                                                     | [docker](https://hub.docker.com/r/ledidobe/grott)                              |
 | **Frigate**        | Open source NVR built around real-time AI object detection                      |   [docs](https://docs.frigate.video)<br/>[repo](https://github.com/blakeblackshear/frigate)    |    [helm](https://github.com/blakeblackshear/blakeshome-charts/tree/master)    |
 | **Zigbee2MQTT**    | Zigbee to MQTT bridge                                                           |      [docs](https://www.zigbee2mqtt.io)<br/>[repo](https://github.com/Koenkk/zigbee2mqtt)      |             [docker](https://hub.docker.com/r/koenkk/zigbee2mqtt)              |
 
@@ -163,6 +165,7 @@ runbook.
 | Project                 | Description                                                                                                                       | Docs / Repo                                                                                            | Docker / Helm                                                                    |
 |-------------------------|-----------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------|
 | **Filebrowser Quantum** | FileBrowser Quantum provides an easy way to access and manage your files from the web                                             | [repo](https://github.com/gtsteffaniak/filebrowser)<br>[docs](https://filebrowserquantum.com/en/docs/) | [docker](https://github.com/gtsteffaniak/filebrowser/pkgs/container/filebrowser) |
+| **Ignis**               | Run Obsidian as a self-hosted web app without a remote desktop                                                                    | [repo](https://github.com/Nystik-gh/ignis)<br>[docs](https://github.com/Nystik-gh/ignis/tree/main/apps/ignis-server) | [docker](https://hub.docker.com/r/nobbe/ignis)                                   |
 | **SearXNG**             | Privacy-respecting, hackable metasearch engine                                                                                    | [repo](https://github.com/searxng/searxng)<br>[docs](https://docs.searxng.org/index.html)              | [docker](https://hub.docker.com/r/searxng/searxng)                               |
 | **Invidious**           | **STOPPED WORKING DUE TO YOUTUBE CHANGES, NO FIX** <br>Invidious is an open source alternative front-end to YouTube               | [repo](https://github.com/iv-org/invidious)<br>[docs](https://docs.invidious.io/)                      | [docker](https://quay.io/repository/invidious/invidious?tab=info)                |
 | **Immich**              | High-performance self-hosted solution for backing up, viewing, managing, and sharing photos from your phone or existing galleries | [repo](https://github.com/immich-app/immich)<br>[docs](https://immich.app/docs)                        | [helm](https://github.com/immich-app/immich-charts)                              |

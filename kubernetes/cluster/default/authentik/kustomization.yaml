@@ -8,7 +8,7 @@ helmCharts:
     - name: authentik
       namespace: default
       releaseName: authentik
-      version: 2026.5.3
+      version: 2026.8.7
       repo: https://charts.goauthentik.io
       valuesInline:
         authentik:
@@ -29,6 +29,11 @@ helmCharts:
                 name: authentik-postgres
         server:
           replicas: 1
+          livenessProbe:
+            failureThreshold: 6
+            timeoutSeconds: 10
+          readinessProbe:
+            timeoutSeconds: 10
           metrics:
             enabled: false
           ingress:
@@ -40,6 +45,11 @@ helmCharts:
               - auth.brhd.io
         worker:
           replicas: 1
+          livenessProbe:
+            failureThreshold: 6
+            timeoutSeconds: 10
+          readinessProbe:
+            timeoutSeconds: 10
         prometheus:
           rules:
             enabled: false

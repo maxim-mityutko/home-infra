@@ -5,9 +5,11 @@ helmCharts:
   - name: coredns
     namespace: kube-system
     releaseName: coredns
-    version: 1.46.0
+    version: 1.50.8
     repo: https://coredns.github.io/helm
     valuesInline:
+      replicaCount: 2
+
       resources:
         limits:
           cpu: 500m
@@ -18,6 +20,22 @@ helmCharts:
       
       rollingUpdate:
         maxUnavailable: 0
+
+      topologySpreadConstraints:
+        - maxSkew: 1
+          minDomains: 2
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: DoNotSchedule
+          labelSelector:
+            matchLabels:
+              k8s-app: kube-dns
+        - maxSkew: 1
+          minDomains: 2
+          topologyKey: topology.kubernetes.io/zone
+          whenUnsatisfiable: DoNotSchedule
+          labelSelector:
+            matchLabels:
+              k8s-app: kube-dns
 
       prometheus:
         service:

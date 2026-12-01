@@ -9,7 +9,7 @@ helmCharts:
   - name: rustfs
     namespace: rustfs
     releaseName: rustfs
-    version: 0.8.0
+    version: 1.0.7
     repo: https://charts.rustfs.com/
     valuesInline:
       replicaCount: 1
@@ -78,13 +78,14 @@ helmCharts:
             paths:
               - path: /
                 pathType: ImplementationSpecific
+                servicePort: endpoint
 
       resources:
         limits:
-          memory: 300Mi
+          memory: 1Gi
         requests:
           cpu: 50m
-          memory: 150Mi
+          memory: 512Mi
 
       livenessProbe:
         httpGet:

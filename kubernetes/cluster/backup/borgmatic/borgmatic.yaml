@@ -25,7 +25,7 @@ spec:
       restartPolicy: Always
       containers:
         - name: borgmatic
-          image: ghcr.io/maxim-mityutko/borgmatic-exporter:v0.6.1
+          image: ghcr.io/maxim-mityutko/borgmatic-exporter:v0.6.2
           resources:
             requests:
               memory: 100Mi
@@ -97,7 +97,7 @@ metadata:
     app.kubernetes.io/name: borgmatic
 data:
   TZ: "Europe/Amsterdam"
-  BACKUP_CRON: "0 4 * * *"
+  CRON: "0 9 * * *"
   RUN_ON_STARTUP: "false"
   BORGMATIC_CONFIG: "/etc/borgmatic.d/"
   BORGMATIC_EXPORTER_CACHE_TIMEOUT: "3600"

@@ -7,7 +7,7 @@ helmCharts:
   - name: keda
     namespace: keda
     releaseName: keda
-    version: 2.20.1
+    version: 2.21.1
     repo: https://kedacore.github.io/charts
     valuesInline:
       crds:
@@ -75,7 +75,7 @@ helmCharts:
   - name: keda-add-ons-http
     namespace: keda
     releaseName: keda-add-ons-http
-    version: 0.15.0
+    version: 0.16.0
     repo: https://kedacore.github.io/charts
     valuesInline:
       crds:
@@ -111,7 +111,7 @@ helmCharts:
           max: 3
         resources:
           limits:
-            cpu: 50m
+            cpu: 100m
             memory: 50Mi
           requests:
             cpu: 25m

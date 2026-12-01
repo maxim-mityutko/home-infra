@@ -8,7 +8,7 @@ helmCharts:
   - name: karakeep
     namespace: privacy
     releaseName: karakeep
-    version: 0.32.0
+    version: 0.35.1
     repo: https://karakeep-app.github.io/helm-charts
     valuesInline:
       # This chart inherits from the bjw-s library chart. You can check the default values/options here:
@@ -125,11 +125,16 @@ helmCharts:
 
       # Ref: https://github.com/meilisearch/meilisearch-kubernetes
       meilisearch:
+        image:
+          # The bundled chart defaults to v1.13.0; v1.38.0 improves vector indexing.
+          tag: v1.38.0
         environment:
           # Ref: https://www.meilisearch.com/docs/resources/self_hosting/configuration/reference
           MEILI_ENV: production
           MEILI_NO_ANALYTICS: "true"
           MEILI_LOG_LEVEL: WARN
+          # Required to migrate the existing database for the chart's Meilisearch v1.55 upgrade.
+          MEILI_UPGRADE_DB: "true"
         auth:
           existingMasterKeySecret: karakeep
         persistence:

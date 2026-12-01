@@ -49,7 +49,7 @@ spec:
     spec:
       restartPolicy: Always
       containers:
-        - image: registry.brhd.io/docker.io/mbentley/omada-controller:6.2.10.17
+        - image: registry.brhd.io/docker.io/mbentley/omada-controller:6.3.0.112
           name: omada
           resources:
             requests:
@@ -108,3 +108,5 @@ data:
   SHOW_SERVER_LOGS: "false"
   SHOW_MONGODB_LOGS: "false"
   MANAGE_HTTPS_PORT: "8043"
+  # Cap MongoDB's default cache allocation to preserve pod headroom.
+  MONGOD_EXTRA_ARGS: "--wiredTigerCacheSizeGB 0.25"

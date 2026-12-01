@@ -4,7 +4,9 @@ namespace: default
 configMapGenerator:
   - name: blocky-dashboard
     files:
-      - https://raw.githubusercontent.com/0xERR0R/blocky/v0.32.0/docs/blocky-grafana.json
+      # - https://raw.githubusercontent.com/0xERR0R/blocky/v0.35.0/docs/blocky-grafana.json
+      # - The PR with the updated dashboard has been merged, ref: https://github.com/0xERR0R/blocky/pull/2375
+      - https://raw.githubusercontent.com/0xERR0R/blocky/23ffddb235ced0a87910f6713bd33d2263e6e1b6/docs/blocky-grafana.json
 generatorOptions:
   labels:
     grafana-dashboard: "true"

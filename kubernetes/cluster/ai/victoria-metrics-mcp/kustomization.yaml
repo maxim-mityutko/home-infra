@@ -9,7 +9,7 @@ helmCharts:
   - name: victoria-metrics-mcp
     namespace: ai
     releaseName: vm-mcp
-    version: 0.3.0
+    version: 0.5.0
     repo: https://victoriametrics.github.io/helm-charts/
     valuesInline:
       fullnameOverride: vm-mcp
@@ -22,8 +22,15 @@ helmCharts:
       mcp:
         mode: http
         disable:
-          tools: []
-          resources: false
+          tools:
+            - documentation
+            - downsampling_filters_debug
+            - export
+            - flags
+            - metric_relabel_debug
+            - retention_filters_debug
+            - test_rules
+          resources: true
       service:
         type: ClusterIP
         port: 8080
@@ -68,6 +75,14 @@ helmCharts:
         initialDelaySeconds: 10
         timeoutSeconds: 5
         periodSeconds: 30
+      startupProbe:
+        httpGet:
+          path: /health/readiness
+          port: http
+          scheme: HTTP
+        failureThreshold: 12
+        periodSeconds: 10
+        timeoutSeconds: 5
       scrape:
         enabled: false
 patches:

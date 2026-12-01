@@ -32,8 +32,6 @@ sqlite_databases:
   #   path: /mnt/k8s/pods/jellyfin-config/data/jellyfin.db
   # - name: jellyfin-library
   #   path: /mnt/k8s/pods/jellyfin-config/data/library.db
-  - name: stash
-    path: /mnt/k8s/pods/stash-config/stash-go.sqlite
   - name: frigate
     path: /mnt/k8s/pods/frigate-config/frigate.db
 apprise:

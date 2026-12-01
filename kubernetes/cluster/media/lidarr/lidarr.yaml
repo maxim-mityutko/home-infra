@@ -42,7 +42,7 @@ spec:
       restartPolicy: Always
       containers:
         - name: lidarr
-          image: ghcr.io/hotio/lidarr:release-3.1.0.4875
+          image: ghcr.io/hotio/lidarr:release-3.1.6.5079
           resources:
             requests:
               memory: 500Mi
@@ -57,6 +57,14 @@ spec:
                 name: lidarr
           ports:
             - containerPort: 8686
+          livenessProbe:
+            httpGet:
+              path: /ping
+              port: 8686
+            initialDelaySeconds: 30
+            periodSeconds: 60
+            timeoutSeconds: 5
+            failureThreshold: 3
           volumeMounts:
             - name: lidarr-config
               mountPath: /config

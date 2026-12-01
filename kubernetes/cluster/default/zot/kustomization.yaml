@@ -9,7 +9,7 @@ helmCharts:
   - name: zot
     namespace: default
     releaseName: zot
-    version: 0.1.117
+    version: 0.1.136
     repo: http://zotregistry.dev/helm-charts
     valuesInline:
       image:
@@ -46,6 +46,7 @@ helmCharts:
             "http": { 
               "address": "0.0.0.0", 
               "port": "5000",
+              "compat": ["docker2s2"],
               "externalUrl": "https://registry.brhd.io",
               "auth": {
                 "openid": {

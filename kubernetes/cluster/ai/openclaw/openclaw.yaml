@@ -80,7 +80,7 @@ spec:
           volumeMounts:
             - name: openclaw-home
               mountPath: /home/node
-            - name: openclaw-data
+            - name: openclaw-data-iscsi
               mountPath: /home/node/.openclaw
               
             - name: openclaw-config
@@ -92,7 +92,7 @@ spec:
       containers:
         - name: gateway
           # Using custom image with baked in dependencies
-          image: ghcr.io/maxim-mityutko/openclaw-docker:v2026.6.8.0
+          image: ghcr.io/maxim-mityutko/openclaw-docker:v2026.10.9.0
           command:
             - node
             - /app/dist/index.js
@@ -135,7 +135,7 @@ spec:
           volumeMounts:
             - name: openclaw-home
               mountPath: /home/node
-            - name: openclaw-data
+            - name: openclaw-data-iscsi
               mountPath: /home/node/.openclaw
             - name: openclaw-temp
               mountPath: /tmp
@@ -156,9 +156,9 @@ spec:
       volumes:
         - name: openclaw-home
           emptyDir: {}
-        - name: openclaw-data
+        - name: openclaw-data-iscsi
           persistentVolumeClaim:
-            claimName: openclaw-data
+            claimName: openclaw-data-iscsi
         - name: openclaw-config
           configMap:
             name: openclaw-config
