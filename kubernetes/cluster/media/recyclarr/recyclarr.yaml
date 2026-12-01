@@ -36,7 +36,6 @@ spec:
           imagePullPolicy: IfNotPresent
           securityContext:
             allowPrivilegeEscalation: false
-            readOnlyRootFilesystem: true
             capabilities:
               drop:
                 - ALL
@@ -80,22 +79,10 @@ spec:
               mountPath: /config/settings.yml
               subPath: settings.yml
               readOnly: true
-            - name: state
-              mountPath: /state
-            - name: data
-              mountPath: /data
-            - name: tmp
-              mountPath: /tmp
       volumes:
         - name: recyclarr-config
           configMap:
             name: recyclarr-config
-        - name: state
-          emptyDir: {}
-        - name: data
-          emptyDir: {}
-        - name: tmp
-          emptyDir: {}
 ---
 apiVersion: v1
 kind: ConfigMap
@@ -106,5 +93,5 @@ metadata:
     app.kubernetes.io/name: recyclarr
 data:
   TZ: Europe/Amsterdam
-  RECYCLARR_STATE_DIR: /state
-  RECYCLARR_DATA_DIR: /data
+  RECYCLARR_STATE_DIR: /data/state
+  RECYCLARR_DATA_DIR: /data/cache
