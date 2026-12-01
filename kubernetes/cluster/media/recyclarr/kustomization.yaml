@@ -7,4 +7,5 @@ resources:
 configMapGenerator:
   - name: recyclarr-config
     files:
-    - config.yml
+      - config.yml
+      - settings.yml

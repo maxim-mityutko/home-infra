@@ -1,0 +1,6 @@
+server:
+  schedule:
+    enabled: true
+    cron: '0 8 * * *'
+  logging:
+    files: false
