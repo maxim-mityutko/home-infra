@@ -41,7 +41,7 @@ spec:
       restartPolicy: Always
       containers:
         - name: qbitmanage
-          image: ghcr.io/hotio/qbitmanage:release-4.15.0
+          image: ghcr.io/hotio/qbitmanage:release-5.0.0
           imagePullPolicy: IfNotPresent
           resources:
             requests:
@@ -58,13 +58,14 @@ spec:
           volumeMounts:
             - name: downloads
               mountPath: /downloads
-            - name: qbitmanage-config
+            - name: config
               mountPath: /config
       initContainers:
         - args:
             - '-v'
             - /config.yml
-            - /config/config.yml
+            - /secret/qbm_settings.yml
+            - /config/
           command:
             - cp
           image: busybox:latest
@@ -75,20 +76,26 @@ spec:
             runAsUser: 1000
             runAsGroup: 1000
           volumeMounts:
+            - name: config
+              mountPath: /config
             - name: qbitmanage-config
-              mountPath: /config 
-            - name: qbitmanage-config-yml
               mountPath: /config.yml
               subPath: config.yml
+            - name: qbitmanage-settings
+              mountPath: /secret
+              readOnly: true
       volumes:
         - name: downloads
           persistentVolumeClaim:
             claimName: downloads
-        - name: qbitmanage-config
+        - name: config
           emptyDir: {}
-        - name: qbitmanage-config-yml
+        - name: qbitmanage-config
           configMap:
             name: qbitmanage-config-yml
+        - name: qbitmanage-settings
+          secret:
+            secretName: qbitmanage-settings
 ---
 apiVersion: v1
 kind: ConfigMap
