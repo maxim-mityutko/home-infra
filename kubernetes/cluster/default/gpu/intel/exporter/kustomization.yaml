@@ -7,7 +7,7 @@ helmCharts:
   - name: drm-exporter
     namespace: gpu
     releaseName: drm-exporter
-    version: 0.2.5
+    version: 0.3.6
     repo: oci://ghcr.io/home-operations/charts
     valuesInline:
       fullnameOverride: drm-exporter
@@ -17,15 +17,10 @@ helmCharts:
           labels:
             grafana-dashboard: "true"
       nodeSelector:
+        kubernetes.io/arch: amd64
         intel.feature.node.kubernetes.io/gpu: "true"
       resources:
         limits:
           gpu.intel.com/i915_monitoring: 1
         requests:
           gpu.intel.com/i915_monitoring: 1
-      securityContext:
-        privileged: true
-        allowPrivilegeEscalation: true
-      podSecurityContext:
-        seccompProfile:
-          type: Unconfined
