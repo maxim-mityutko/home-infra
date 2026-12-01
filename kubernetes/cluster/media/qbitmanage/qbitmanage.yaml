@@ -64,7 +64,8 @@ spec:
         - args:
             - '-v'
             - /config.yml
-            - /config/config.yml
+            - /secret/qbm_settings.yml
+            - /config/
           command:
             - cp
           image: busybox:latest
@@ -76,10 +77,13 @@ spec:
             runAsGroup: 1000
           volumeMounts:
             - name: qbitmanage-config
-              mountPath: /config 
+              mountPath: /config
             - name: qbitmanage-config-yml
               mountPath: /config.yml
               subPath: config.yml
+            - name: qbitmanage-settings
+              mountPath: /secret
+              readOnly: true
       volumes:
         - name: downloads
           persistentVolumeClaim:
@@ -89,6 +93,9 @@ spec:
         - name: qbitmanage-config-yml
           configMap:
             name: qbitmanage-config-yml
+        - name: qbitmanage-settings
+          secret:
+            secretName: qbitmanage-settings
 ---
 apiVersion: v1
 kind: ConfigMap

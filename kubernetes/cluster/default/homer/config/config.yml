@@ -192,7 +192,7 @@ services:
       - name: "qBitManage"
         logo: "https://cdn.brhd.io/cdn/icons/qbit-manage.png"
         tag: "torrent"
-        url: "https://qbt.brhd.io"
+        url: "https://qbm.brhd.io"
         target: "_blank"
       - name: "Stash"
         logo: "https://cdn.brhd.io/cdn/icons/stash.svg"

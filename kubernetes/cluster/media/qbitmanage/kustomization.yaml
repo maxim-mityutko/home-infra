@@ -3,6 +3,7 @@ kind: Kustomization
 namespace: media
 resources:
   - qbitmanage.yaml
+  - secret.yaml
   - ingress.yaml
 configMapGenerator:
   - name: qbitmanage-config-yml
