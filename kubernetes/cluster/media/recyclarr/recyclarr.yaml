@@ -47,19 +47,10 @@ spec:
             limits:
               cpu: 500m
               memory: 512Mi
-          env:
-            - name: TZ
-              value: Europe/Amsterdam
-            - name: RECYCLARR_API_KEY
-              value: ""
-            - name: RECYCLARR_API_KEY_FILE
-              value: /secrets/api-key
-            - name: RECYCLARR_STATE_DIR
-              value: /state
-            - name: RECYCLARR_DATA_DIR
-              value: /data
           envFrom:
             - secretRef:
+                name: recyclarr
+            - configMapRef:
                 name: recyclarr
           ports:
             - name: management
@@ -89,9 +80,6 @@ spec:
               mountPath: /config/settings.yml
               subPath: settings.yml
               readOnly: true
-            - name: api-key
-              mountPath: /secrets
-              readOnly: true
             - name: state
               mountPath: /state
             - name: data
@@ -102,12 +90,6 @@ spec:
         - name: recyclarr-config
           configMap:
             name: recyclarr-config
-        - name: api-key
-          secret:
-            secretName: recyclarr
-            items:
-              - key: RECYCLARR_API_KEY
-                path: api-key
         - name: state
           persistentVolumeClaim:
             claimName: recyclarr-state
@@ -115,3 +97,15 @@ spec:
           emptyDir: {}
         - name: tmp
           emptyDir: {}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: recyclarr
+  namespace: media
+  labels:
+    app.kubernetes.io/name: recyclarr
+data:
+  TZ: Europe/Amsterdam
+  RECYCLARR_STATE_DIR: /state
+  RECYCLARR_DATA_DIR: /data
