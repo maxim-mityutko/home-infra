@@ -58,7 +58,7 @@ spec:
           volumeMounts:
             - name: downloads
               mountPath: /downloads
-            - name: qbitmanage-config
+            - name: config
               mountPath: /config
       initContainers:
         - args:
@@ -76,9 +76,9 @@ spec:
             runAsUser: 1000
             runAsGroup: 1000
           volumeMounts:
-            - name: qbitmanage-config
+            - name: config
               mountPath: /config
-            - name: qbitmanage-config-yml
+            - name: qbitmanage-config
               mountPath: /config.yml
               subPath: config.yml
             - name: qbitmanage-settings
@@ -88,9 +88,9 @@ spec:
         - name: downloads
           persistentVolumeClaim:
             claimName: downloads
-        - name: qbitmanage-config
+        - name: config
           emptyDir: {}
-        - name: qbitmanage-config-yml
+        - name: qbitmanage-config
           configMap:
             name: qbitmanage-config-yml
         - name: qbitmanage-settings
