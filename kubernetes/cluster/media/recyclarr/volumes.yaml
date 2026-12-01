@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: recyclarr-state
+  namespace: media
+  labels:
+    app.kubernetes.io/name: recyclarr
+  annotations:
+    argocd.argoproj.io/sync-options: Prune=false
+spec:
+  accessModes:
+    - ReadWriteOnce
+  # The v9 server keeps a SQLite database here; use local storage, not NFS.
+  storageClassName: openebs-hostpath
+  resources:
+    requests:
+      storage: 1Gi
