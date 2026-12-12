@@ -90,7 +90,7 @@ helmCharts:
   - name: victoria-logs-collector
     namespace: monitoring
     releaseName: vl-collector
-    version: 0.3.10
+    version: 0.3.11
     repo: https://victoriametrics.github.io/helm-charts/
     valuesInline:
       fullnameOverride: vl-collector
