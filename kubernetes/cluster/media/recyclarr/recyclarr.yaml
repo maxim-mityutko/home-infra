@@ -72,14 +72,6 @@ spec:
                 name: recyclarr
             - configMapRef:
                 name: recyclarr
-          livenessProbe:
-            httpGet:
-              path: /livez
-              port: management
-          readinessProbe:
-            httpGet:
-              path: /readyz
-              port: management
           volumeMounts:
             - name: recyclarr-config
               mountPath: /config/recyclarr.yml
