@@ -1,6 +1,22 @@
 # Service: Recyclarr
 # Label: app.kubernetes.io/name: recyclarr
 ---
+apiVersion: v1
+kind: Service
+metadata:
+  name: recyclarr
+  namespace: media
+  labels:
+    app.kubernetes.io/name: recyclarr
+spec:
+  type: ClusterIP
+  ports:
+    - name: http
+      port: 7982
+      targetPort: http
+  selector:
+    app.kubernetes.io/name: recyclarr
+---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -39,6 +55,11 @@ spec:
             capabilities:
               drop:
                 - ALL
+          ports:
+            - name: http
+              containerPort: 7982
+            - name: management
+              containerPort: 7983
           resources:
             requests:
               cpu: 100m
@@ -51,9 +72,14 @@ spec:
                 name: recyclarr
             - configMapRef:
                 name: recyclarr
-          ports:
-            - name: management
-              containerPort: 7983
+          livenessProbe:
+            httpGet:
+              path: /livez
+              port: management
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: management
           volumeMounts:
             - name: recyclarr-config
               mountPath: /config/recyclarr.yml
@@ -79,3 +105,7 @@ data:
   TZ: Europe/Amsterdam
   RECYCLARR_STATE_DIR: /data/state
   RECYCLARR_DATA_DIR: /data/cache
+  RECYCLARR_AUTH_OIDC_ISSUER: https://auth.brhd.io/application/o/recyclarr/
+  RECYCLARR_AUTH_OIDC_CLIENT_ID: recyclarr
+  RECYCLARR_AUTH_OIDC_REDIRECT_URL: https://recyclarr.brhd.io/api/v1/auth/oidc/callback
+  RECYCLARR_AUTH_OIDC_AUTO_REDIRECT: 'true'
