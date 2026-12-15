@@ -1,0 +1,61 @@
+# OIDC and PostgreSQL are configured through the Deployment environment.
+# Keep credentials out of this seed; inject them via the existing Secret.
+analytics:
+  enabled: false
+backup:
+  frequency: Manually
+general:
+  adaptive_searching_delay: 2w
+  auto_update: false
+  concurrent_jobs: 4
+  default_und_audio_lang: en
+  default_und_embedded_subtitles_lang: en
+  enabled_providers:
+    - opensubtitlescom
+  hi_extension: sdh
+  hostname: bazarr.brhd.io
+  ip: 0.0.0.0
+  movie_default_enabled: true
+  movie_default_profile: 1
+  page_size_manual_search: 10
+  parse_embedded_audio_track: true
+  serie_default_enabled: true
+  serie_default_profile: 1
+  use_embedded_subs: true
+  use_jellyfin: true
+  use_radarr: true
+  use_sonarr: true
+jellyfin:
+  movie_library:
+    - Movies
+  movie_library_ids:
+    - f137a2dd21bbc1b99aa5c0f6bf02a805
+  series_library:
+    - Shows
+  series_library_ids:
+    - a656b907eb3a73532e40e44b968d0225
+  update_movie_library: true
+  update_series_library: false
+  url: http://jellyfin.media.svc.cluster.local
+opensubtitlescom:
+  include_ai_translated: false
+  include_machine_translated: false
+  use_hash: true
+radarr:
+  base_url: ''
+  full_update_hour: 5
+  ip: radarr.media.svc.cluster.local
+  only_monitored: true
+  port: 80
+sonarr:
+  base_url: ''
+  episodes_sync: 60
+  ip: sonarr.media.svc.cluster.local
+  only_monitored: true
+  port: 80
+subsync:
+  subsync_movie_threshold: 70
+  subsync_threshold: 90
+  use_subsync: true
+  use_subsync_movie_threshold: true
+  use_subsync_threshold: true
