@@ -40,29 +40,6 @@ spec:
         app.kubernetes.io/name: bazarr
     spec:
       restartPolicy: Always
-      initContainers:
-        - name: seed-config
-          image: ghcr.io/hotio/bazarr:release-1.6.3
-          command:
-            - /bin/sh
-            - -ec
-            - |
-              test -s /seed/config.yaml
-              install -d -m 0750 -o 1000 -g 1000 /work/config
-              install -m 0600 -o 1000 -g 1000 /seed/config.yaml /work/config/config.yaml
-          resources:
-            requests:
-              cpu: 10m
-              memory: 16Mi
-            limits:
-              cpu: 100m
-              memory: 64Mi
-          volumeMounts:
-            - name: bazarr-config
-              mountPath: /work
-            - name: bazarr-config-seed
-              mountPath: /seed
-              readOnly: true
       containers:
         - name: bazarr
           image: ghcr.io/hotio/bazarr:release-1.6.3
@@ -93,15 +70,14 @@ spec:
                 name: bazarr
           volumeMounts:
             - name: bazarr-config
-              mountPath: /config
+              mountPath: /config/config
+              readOnly: true
             - name: downloads
               mountPath: /downloads
       volumes:
         - name: bazarr-config
-          emptyDir: {}
-        - name: bazarr-config-seed
           configMap:
-            name: bazarr-config-seed
+            name: bazarr-config
         - name: downloads
           persistentVolumeClaim:
             claimName: downloads
