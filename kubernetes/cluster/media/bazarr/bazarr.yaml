@@ -40,6 +40,31 @@ spec:
         app.kubernetes.io/name: bazarr
     spec:
       restartPolicy: Always
+      initContainers:
+        - name: prepare-config
+          image: ghcr.io/hotio/bazarr:release-1.6.3
+          command:
+            - /bin/sh
+            - -ec
+            - |
+              # Bazarr writes both config.yaml and releases.txt at startup.
+              test -s /seed/config.yaml
+              install -d -m 0700 /runtime/config
+              install -m 0600 /seed/config.yaml /runtime/config/config.yaml
+              chown 1000:1000 /runtime /runtime/config /runtime/config/config.yaml
+          resources:
+            requests:
+              cpu: 10m
+              memory: 16Mi
+            limits:
+              cpu: 100m
+              memory: 64Mi
+          volumeMounts:
+            - name: bazarr-config
+              mountPath: /seed
+              readOnly: true
+            - name: bazarr-runtime
+              mountPath: /runtime
       containers:
         - name: bazarr
           image: ghcr.io/hotio/bazarr:release-1.6.3
@@ -67,13 +92,13 @@ spec:
             - secretRef:
                 name: bazarr
           volumeMounts:
-            - name: bazarr-config
-              mountPath: /config/config/config.yaml
-              subPath: config.yaml
-              readOnly: true
+            - name: bazarr-runtime
+              mountPath: /config
             - name: downloads
               mountPath: /downloads
       volumes:
+        - name: bazarr-runtime
+          emptyDir: {}
         - name: bazarr-config
           configMap:
             name: bazarr-config
