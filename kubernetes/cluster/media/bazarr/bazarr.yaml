@@ -53,6 +53,7 @@ spec:
               test -s /seed/config.yaml
               mkdir -p /config/config
               cp /seed/config.yaml /config/config/config.yaml
+              echo "Copied Bazarr config to /config/config/config.yaml"
           securityContext:
             runAsUser: 1000
             runAsGroup: 1000
