@@ -63,7 +63,7 @@ spec:
             - name: bazarr-config
               mountPath: /seed
               readOnly: true
-            - name: bazarr-runtime
+            - name: bazarr-home
               mountPath: /runtime
       containers:
         - name: bazarr
@@ -92,12 +92,12 @@ spec:
             - secretRef:
                 name: bazarr
           volumeMounts:
-            - name: bazarr-runtime
+            - name: bazarr-home
               mountPath: /config
             - name: downloads
               mountPath: /downloads
       volumes:
-        - name: bazarr-runtime
+        - name: bazarr-home
           emptyDir: {}
         - name: bazarr-config
           configMap:
