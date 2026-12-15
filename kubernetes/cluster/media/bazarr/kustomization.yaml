@@ -1,7 +1,6 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
-  - volumes.yaml # Retain the old claim for rollback; Bazarr no longer mounts it.
   - bazarr.yaml
   - ingress.yaml
   - secret.yaml
