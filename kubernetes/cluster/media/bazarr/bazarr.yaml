@@ -70,7 +70,8 @@ spec:
                 name: bazarr
           volumeMounts:
             - name: bazarr-config
-              mountPath: /config/config
+              mountPath: /config/config/config.yaml
+              subPath: config.yaml
               readOnly: true
             - name: downloads
               mountPath: /downloads
