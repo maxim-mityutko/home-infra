@@ -1,5 +1,12 @@
 analytics:
   enabled: false
+auth:
+  type: "oidc"
+  oidc_issuer: "https://auth.brhd.io/application/o/bazarr/"
+  oidc_redirect_uri: "https://bazarr.brhd.io/auth/oidc/callback"
+  oidc_allowed_subjects:
+    - "86c027115e7cc89850fbf6075de29a2ee6ae382c69fc3fc015032bd2adb366ae"
+    - "cf4706fcef259c63fac388c9a2984cc587e26d2dad356266237214aec94db824"
 backup:
   frequency: Manually
 cors:
