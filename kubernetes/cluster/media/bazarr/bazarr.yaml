@@ -49,9 +49,9 @@ spec:
             - |
               # Bazarr writes both config.yaml and releases.txt at startup.
               test -s /seed/config.yaml
-              install -d -m 0700 /runtime/config
-              install -m 0600 /seed/config.yaml /runtime/config/config.yaml
-              chown 1000:1000 /runtime /runtime/config /runtime/config/config.yaml
+              install -d -m 0700 /config/config
+              install -m 0600 /seed/config.yaml /config/config/config.yaml
+              chown 1000:1000 /config /config/config /config/config/config.yaml
           resources:
             requests:
               cpu: 10m
@@ -64,7 +64,7 @@ spec:
               mountPath: /seed
               readOnly: true
             - name: bazarr-home
-              mountPath: /runtime
+              mountPath: /config
       containers:
         - name: bazarr
           image: ghcr.io/hotio/bazarr:release-1.6.3
