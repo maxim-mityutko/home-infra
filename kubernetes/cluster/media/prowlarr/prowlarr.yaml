@@ -70,8 +70,7 @@ spec:
               mountPath: /config
       volumes:
         - name: prowlarr-config
-          persistentVolumeClaim:
-            claimName: prowlarr-config
+          emptyDir: {}
 ---
 apiVersion: v1
 kind: ConfigMap
