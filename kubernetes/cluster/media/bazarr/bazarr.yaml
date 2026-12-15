@@ -40,6 +40,36 @@ spec:
         app.kubernetes.io/name: bazarr
     spec:
       restartPolicy: Always
+      initContainers:
+        - name: init-config
+          image: busybox:1.38
+          imagePullPolicy: IfNotPresent
+          command:
+            - sh
+            - -c
+            - |
+              set -e
+              umask 077
+              test -s /seed/config.yaml
+              mkdir -p /config/config
+              cp /seed/config.yaml /config/config/config.yaml
+              echo "Copied Bazarr config to /config/config/config.yaml"
+          securityContext:
+            runAsUser: 1000
+            runAsGroup: 1000
+          resources:
+            requests:
+              memory: 32Mi
+              cpu: 50m
+            limits:
+              memory: 64Mi
+              cpu: 100m
+          volumeMounts:
+            - name: bazarr-config
+              mountPath: /seed
+              readOnly: true
+            - name: bazarr-home
+              mountPath: /config
       containers:
         - name: bazarr
           image: ghcr.io/hotio/bazarr:release-1.6.3
@@ -66,34 +96,17 @@ spec:
           envFrom:
             - secretRef:
                 name: bazarr
-            - configMapRef:
-                name: bazarr
           volumeMounts:
-            - name: bazarr-config
+            - name: bazarr-home
               mountPath: /config
             - name: downloads
               mountPath: /downloads
       volumes:
+        - name: bazarr-home
+          emptyDir: {}
         - name: bazarr-config
-          persistentVolumeClaim:
-            claimName: bazarr-config
+          configMap:
+            name: bazarr-config
         - name: downloads
           persistentVolumeClaim:
             claimName: downloads
----
-apiVersion: v1
-kind: ConfigMap
-metadata:
-  name: bazarr
-  namespace: media
-  labels:
-    app.kubernetes.io/name: bazarr
-data:
-  DYNACONF_AUTH__type: oidc
-  DYNACONF_AUTH__oidc_issuer: https://auth.brhd.io/application/o/bazarr/
-  DYNACONF_AUTH__oidc_redirect_uri: https://bazarr.brhd.io/auth/oidc/callback
-  DYNACONF_AUTH__oidc_allowed_subjects: >-
-    @json [
-      "86c027115e7cc89850fbf6075de29a2ee6ae382c69fc3fc015032bd2adb366ae",
-      "cf4706fcef259c63fac388c9a2984cc587e26d2dad356266237214aec94db824"
-    ]
