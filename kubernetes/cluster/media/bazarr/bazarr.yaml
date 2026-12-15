@@ -41,24 +41,28 @@ spec:
     spec:
       restartPolicy: Always
       initContainers:
-        - name: prepare-config
-          image: ghcr.io/hotio/bazarr:release-1.6.3
+        - name: init-config
+          image: busybox:1.38
+          imagePullPolicy: IfNotPresent
           command:
-            - /bin/sh
-            - -ec
+            - sh
+            - -c
             - |
-              # Bazarr writes both config.yaml and releases.txt at startup.
+              set -e
+              umask 077
               test -s /seed/config.yaml
-              install -d -m 0700 /config/config
-              install -m 0600 /seed/config.yaml /config/config/config.yaml
-              chown 1000:1000 /config /config/config /config/config/config.yaml
+              mkdir -p /config/config
+              cp /seed/config.yaml /config/config/config.yaml
+          securityContext:
+            runAsUser: 1000
+            runAsGroup: 1000
           resources:
             requests:
-              cpu: 10m
-              memory: 16Mi
+              memory: 32Mi
+              cpu: 50m
             limits:
-              cpu: 100m
               memory: 64Mi
+              cpu: 100m
           volumeMounts:
             - name: bazarr-config
               mountPath: /seed
