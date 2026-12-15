@@ -42,7 +42,7 @@ spec:
       restartPolicy: Always
       containers:
         - name: bazarr
-          image: ghcr.io/hotio/bazarr:release-1.6.2
+          image: ghcr.io/hotio/bazarr:release-1.6.3
           resources:
             requests:
               memory: 500Mi
@@ -56,6 +56,9 @@ spec:
             httpGet:
               path: /api/system/ping
               port: 6767
+              httpHeaders:
+                - name: Host
+                  value: bazarr.brhd.io
             initialDelaySeconds: 30
             periodSeconds: 60
             timeoutSeconds: 5
