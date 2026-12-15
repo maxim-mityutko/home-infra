@@ -66,6 +66,8 @@ spec:
           envFrom:
             - secretRef:
                 name: bazarr
+            - configMapRef:
+                name: bazarr
           volumeMounts:
             - name: bazarr-config
               mountPath: /config
@@ -78,3 +80,20 @@ spec:
         - name: downloads
           persistentVolumeClaim:
             claimName: downloads
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: bazarr
+  namespace: media
+  labels:
+    app.kubernetes.io/name: bazarr
+data:
+  DYNACONF_AUTH__type: oidc
+  DYNACONF_AUTH__oidc_issuer: https://auth.brhd.io/application/o/bazarr/
+  DYNACONF_AUTH__oidc_redirect_uri: https://bazarr.brhd.io/auth/oidc/callback
+  DYNACONF_AUTH__oidc_allowed_subjects: >-
+    @json [
+      "86c027115e7cc89850fbf6075de29a2ee6ae382c69fc3fc015032bd2adb366ae",
+      "cf4706fcef259c63fac388c9a2984cc587e26d2dad356266237214aec94db824"
+    ]
