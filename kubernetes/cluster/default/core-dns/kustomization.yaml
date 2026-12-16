@@ -5,7 +5,7 @@ helmCharts:
   - name: coredns
     namespace: kube-system
     releaseName: coredns
-    version: 1.50.9
+    version: 1.50.10
     repo: https://coredns.github.io/helm
     valuesInline:
       replicaCount: 2
