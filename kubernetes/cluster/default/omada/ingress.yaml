@@ -42,3 +42,30 @@ spec:
       recordType: CNAME
       targets:
         - casa.brhd.io
+---
+# Omada does not support SP-initiated SAML authentication.
+# This Ingress redirects requests to the exact root path (/) to Authentik
+# to initiate SAML authentication, while the primary Ingress continues
+# handling all other requests, including the SAML callback.
+# A separate Ingress is required because the redirect annotation applies
+# to all paths defined within an Ingress resource.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: omada-saml
+  namespace: default
+  annotations:
+    kubernetes.io/ingress.class: public
+    nginx.ingress.kubernetes.io/temporal-redirect: "https://auth.brhd.io/application/saml/omada/init/"
+spec:
+  rules:
+    - host: omada.brhd.io
+      http:
+        paths:
+          - path: /
+            pathType: Exact
+            backend:
+              service:
+                name: omada
+                port:
+                  number: 8043
