@@ -42,3 +42,24 @@ spec:
       recordType: CNAME
       targets:
         - casa.brhd.io
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: omada-saml
+  namespace: default
+  annotations:
+    kubernetes.io/ingress.class: public
+    nginx.ingress.kubernetes.io/temporal-redirect: "https://auth.brhd.io/application/saml/omada/init/"
+spec:
+  rules:
+    - host: omada.brhd.io
+      http:
+        paths:
+          - path: /
+            pathType: Exact
+            backend:
+              service:
+                name: omada
+                port:
+                  number: 8043
