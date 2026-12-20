@@ -36,7 +36,7 @@ the parent application with [/kubernetes/app-of-apps.yaml](./kubernetes/app-of-a
   * Storage:
     1. (ProxMox System) SSD Samsung 840 Pro 256GB x2
     2. (Master Nodes) SSD Samsung 860 Evo 1TB
-    3. (Worker Nodes) SSD Crucial BX500 1TB
+    3. (Worker Nodes) Intel SSD DC S3710 400GB
     4. (NAS) SSD Crucial BX500 1TB x2
     5. (NAS) HDD Seagate IronWolf Pro NAS 12TB x3
   * Virtual Machines:
