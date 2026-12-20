@@ -4,7 +4,7 @@ metadata:
   name: cnpg-vectorchord
 # Ref: https://cloudnative-pg.io/documentation/current/cloudnative-pg.v1/#postgresql-cnpg-io-v1-ClusterSpec
 spec:
-  imageName: ghcr.io/tensorchord/cloudnative-vectorchord:17.5-0.3.0
+  imageName: ghcr.io/tensorchord/cloudnative-vectorchord:17.5-0.4.3
   imagePullPolicy: IfNotPresent
   instances: 1
   enablePDB: false
