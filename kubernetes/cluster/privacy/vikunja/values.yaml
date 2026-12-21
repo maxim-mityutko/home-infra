@@ -5,12 +5,13 @@ vikunja:
     pullPolicy: IfNotPresent
   persistence:
     data:
-      # Only used for attachments, which are disabled
-      enabled: false
-      accessMode: ReadWriteOnce
-      size: 1G
+      enabled: true
+      type: emptyDir
       mountPath: /app/vikunja/files
-      storageClass: nfs-subdir
+      # Only used for attachments, which are disabled
+      # accessMode: ReadWriteOnce
+      # size: 1G
+      # storageClass: nfs-subdir
     # Persistence for SQLite database
     database:
       enabled: false
