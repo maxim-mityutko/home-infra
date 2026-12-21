@@ -73,6 +73,9 @@ data:
   SIGNUPS_ALLOWED: "true"
   EMERGENCY_ACCESS_ALLOWED: "true"
 
+  # Keep the pre-1.38 behavior; v1.38 defaults this organization policy to true.
+  ENFORCE_SINGLE_ORG_WITH_RESET_PW_POLICY: "false"
+
   SENDS_ALLOWED: "true"
   USER_SEND_LIMIT: "1024" # in KB
 
