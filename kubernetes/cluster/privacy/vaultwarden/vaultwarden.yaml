@@ -43,7 +43,7 @@ spec:
       restartPolicy: Always
       containers:
         - name: vaultwarden
-          image: vaultwarden/server:1.37.5
+          image: vaultwarden/server:1.38.0
           resources:
             requests:
               memory: 200M
@@ -72,6 +72,9 @@ data:
   DOMAIN: "https://vault.brhd.io"
   SIGNUPS_ALLOWED: "true"
   EMERGENCY_ACCESS_ALLOWED: "true"
+
+  # v1.38 defaults this organization policy to true.
+  ENFORCE_SINGLE_ORG_WITH_RESET_PW_POLICY: "true"
 
   SENDS_ALLOWED: "true"
   USER_SEND_LIMIT: "1024" # in KB
