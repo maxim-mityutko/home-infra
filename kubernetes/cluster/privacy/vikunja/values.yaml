@@ -5,7 +5,8 @@ vikunja:
     pullPolicy: IfNotPresent
   persistence:
     data:
-      enabled: true
+      # Only used for attachments, which are disabled
+      enabled: false
       accessMode: ReadWriteOnce
       size: 1G
       mountPath: /app/vikunja/files
@@ -56,7 +57,7 @@ vikunja:
             enablecaldav: true
             enablelinksharing: true
             enableregistration: true
-            enabletaskattachments: true
+            enabletaskattachments: false
             timezone: CET
             enabletaskcomments: true
             enabletotp: false
