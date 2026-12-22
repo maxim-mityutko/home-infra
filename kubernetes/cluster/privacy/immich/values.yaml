@@ -108,7 +108,7 @@ machine-learning:
             repository: ghcr.io/immich-app/immich-machine-learning
             tag: v4.0.1-openvino # Use <tag>-cuda for NVidia GPUs
           env:
-            MACHINE_LEARNING_REQUEST_THREADS: "2"
+            MACHINE_LEARNING_REQUEST_THREADS: "1"
           resources:
             requests:
               cpu: 100m
