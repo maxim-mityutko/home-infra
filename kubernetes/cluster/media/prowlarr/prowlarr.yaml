@@ -42,7 +42,7 @@ spec:
       restartPolicy: Always
       containers:
         - name: prowlarr
-          image: ghcr.io/hotio/prowlarr:release-3.1.0.5799
+          image: ghcr.io/hotio/prowlarr:release-3.2.1.5871
           resources:
             requests:
               memory: 100Mi
