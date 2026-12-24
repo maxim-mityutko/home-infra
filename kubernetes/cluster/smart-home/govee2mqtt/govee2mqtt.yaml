@@ -1,0 +1,64 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: govee2mqtt
+  namespace: smart-home
+  labels:
+    app.kubernetes.io/name: govee2mqtt
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  revisionHistoryLimit: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: govee2mqtt
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: govee2mqtt
+    spec:
+      # LAN discovery uses multicast and needs access to the node network.
+      hostNetwork: true
+      dnsPolicy: ClusterFirstWithHostNet
+      securityContext:
+        fsGroup: 1000
+      containers:
+        - name: govee2mqtt
+          image: ghcr.io/wez/govee2mqtt:2026.03.25-ab9deb66
+          env:
+            - name: GOVEE_MQTT_HOST
+              value: mqtt.smart-home.svc.cluster.local
+            - name: GOVEE_MQTT_PORT
+              value: "1883"
+            - name: GOVEE_TEMPERATURE_SCALE
+              value: C
+            - name: TZ
+              value: Europe/Amsterdam
+          # Optional: GOVEE_EMAIL, GOVEE_PASSWORD and GOVEE_API_KEY.
+          envFrom:
+            - secretRef:
+                name: govee2mqtt
+                optional: true
+          ports:
+            - name: http
+              containerPort: 8056
+              protocol: TCP
+          resources:
+            requests:
+              cpu: 50m
+              memory: 100Mi
+            limits:
+              memory: 512Mi
+          readinessProbe:
+            tcpSocket:
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 30
+          volumeMounts:
+            - name: data
+              mountPath: /data
+      volumes:
+        - name: data
+          # Cache and IoT certificates can be regenerated after a pod restart.
+          emptyDir: {}
