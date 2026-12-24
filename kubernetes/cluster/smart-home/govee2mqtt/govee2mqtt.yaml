@@ -15,6 +15,16 @@ spec:
       app.kubernetes.io/name: govee2mqtt
   template:
     metadata:
+      annotations:
+        k8s.v1.cni.cncf.io/networks: |
+          [
+            {
+              "name": "macvlan-pub-network",
+              "namespace": "kube-system",
+              "mac": "ae:46:c0:d1:f4:e2",
+              "ips": ["192.168.1.16/24"]
+            }
+          ]
       labels:
         app.kubernetes.io/name: govee2mqtt
     spec:
