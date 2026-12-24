@@ -48,7 +48,7 @@ spec:
               memory: 1Mi
             limits:
               cpu: 10m
-              memory: 2.5Mi
+              memory: 5Mi
           readinessProbe:
             tcpSocket:
               port: http
