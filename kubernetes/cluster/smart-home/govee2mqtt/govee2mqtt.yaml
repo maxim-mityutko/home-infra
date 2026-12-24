@@ -30,6 +30,31 @@ spec:
     spec:
       securityContext:
         fsGroup: 1000
+      initContainers:
+        - name: init-routing
+          image: busybox:1.38
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: govee2mqtt
+          command:
+            - sh
+            - -ec
+            - |
+              ip route replace "$ROUTE_SUBNET" via "$ROUTE_GATEWAY" dev net1
+              echo "Configured LAN route via net1"
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+              add: ["NET_ADMIN"]
+          resources:
+            requests:
+              cpu: 5m
+              memory: 4Mi
+            limits:
+              cpu: 50m
+              memory: 16Mi
       containers:
         - name: govee2mqtt
           image: ghcr.io/wez/govee2mqtt:2026.03.25-ab9deb66
