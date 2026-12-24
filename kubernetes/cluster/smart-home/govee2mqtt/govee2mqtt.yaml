@@ -34,10 +34,11 @@ spec:
               protocol: TCP
           resources:
             requests:
-              cpu: 50m
-              memory: 100Mi
+              cpu: 10m
+              memory: 5Mi
             limits:
-              memory: 512Mi
+              cpu: 20m
+              memory: 10Mi
           readinessProbe:
             tcpSocket:
               port: http
