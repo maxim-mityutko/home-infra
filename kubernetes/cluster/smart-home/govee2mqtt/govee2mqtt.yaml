@@ -18,9 +18,6 @@ spec:
       labels:
         app.kubernetes.io/name: govee2mqtt
     spec:
-      # LAN discovery uses multicast and needs access to the node network.
-      hostNetwork: true
-      dnsPolicy: ClusterFirstWithHostNet
       securityContext:
         fsGroup: 1000
       containers:
