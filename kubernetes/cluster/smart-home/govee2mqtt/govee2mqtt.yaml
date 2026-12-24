@@ -26,20 +26,11 @@ spec:
       containers:
         - name: govee2mqtt
           image: ghcr.io/wez/govee2mqtt:2026.03.25-ab9deb66
-          env:
-            - name: GOVEE_MQTT_HOST
-              value: mqtt.smart-home.svc.cluster.local
-            - name: GOVEE_MQTT_PORT
-              value: "1883"
-            - name: GOVEE_TEMPERATURE_SCALE
-              value: C
-            - name: TZ
-              value: Europe/Amsterdam
-          # Optional: GOVEE_EMAIL, GOVEE_PASSWORD and GOVEE_API_KEY.
           envFrom:
+            - configMapRef:
+                name: govee2mqtt
             - secretRef:
                 name: govee2mqtt
-                optional: true
           ports:
             - name: http
               containerPort: 8056
@@ -60,5 +51,18 @@ spec:
               mountPath: /data
       volumes:
         - name: data
-          # Cache and IoT certificates can be regenerated after a pod restart.
           emptyDir: {}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: govee2mqtt
+  namespace: smart-home
+  labels:
+    app.kubernetes.io/name: govee2mqtt
+data:
+  GOVEE_MQTT_HOST: "mqtt.smart-home.svc.cluster.local."
+  GOVEE_MQTT_PORT: "1883"
+  GOVEE_LAN_NO_MULTICAST: "true"
+  GOVEE_TEMPERATURE_SCALE: "C"
+  TZ: Europe/Amsterdam

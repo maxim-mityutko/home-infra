@@ -3,3 +3,4 @@ kind: Kustomization
 namespace: smart-home
 resources:
   - govee2mqtt.yaml
+  - secret.yaml
