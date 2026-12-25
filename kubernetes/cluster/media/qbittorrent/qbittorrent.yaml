@@ -74,9 +74,6 @@ spec:
               cpu: 100m
             limits:
               memory: 1500Mi
-          env:
-            - name: LIBTORRENT
-              value: v1
           ports:
             - name: ui
               protocol: TCP
