@@ -48,7 +48,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: recyclarr
-          image: ghcr.io/recyclarr/recyclarr:9.2.0
+          image: ghcr.io/recyclarr/recyclarr:9.3.0
           imagePullPolicy: IfNotPresent
           securityContext:
             allowPrivilegeEscalation: false
@@ -98,5 +98,5 @@ data:
   RECYCLARR_STATE_DIR: /data/state
   RECYCLARR_DATA_DIR: /data/cache
   RECYCLARR_AUTH_OIDC_ISSUER: https://auth.brhd.io/application/o/recyclarr/
-  RECYCLARR_AUTH_OIDC_REDIRECT_URL: https://recyclarr.brhd.io/api/v1/auth/oidc/callback
+  RECYCLARR_AUTH_OIDC_REDIRECT_URL: https://recyclarr.brhd.io/auth/oidc/callback
   RECYCLARR_AUTH_OIDC_AUTO_REDIRECT: 'true'
