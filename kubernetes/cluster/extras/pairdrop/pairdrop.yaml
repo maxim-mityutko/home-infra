@@ -43,7 +43,8 @@ spec:
       restartPolicy: Always
       containers:
         - name: pairdrop
-          image: ghcr.io/schlagmichdoch/pairdrop:v1.11.5
+          # Revisit the rollback when https://github.com/schlagmichdoch/PairDrop/issues/559 is resolved.
+          image: ghcr.io/schlagmichdoch/pairdrop:v1.11.2
           resources:
             requests:
               memory: 50Mi
