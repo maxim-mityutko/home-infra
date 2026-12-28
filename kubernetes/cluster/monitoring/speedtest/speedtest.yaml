@@ -47,7 +47,7 @@ spec:
       restartPolicy: Always
       containers:
         - name: speedtest
-          image: ghcr.io/linuxserver/speedtest-tracker:1.16.1
+          image: ghcr.io/linuxserver/speedtest-tracker:1.17.0
           resources:
             requests:
               cpu: 50m
