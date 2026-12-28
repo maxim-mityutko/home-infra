@@ -44,7 +44,7 @@ spec:
       containers:
         - name: pairdrop
           # Revisit the rollback when https://github.com/schlagmichdoch/PairDrop/issues/559 is resolved.
-          image: ghcr.io/schlagmichdoch/pairdrop:v1.11.5
+          image: ghcr.io/schlagmichdoch/pairdrop:v1.11.2
           resources:
             requests:
               memory: 50Mi
