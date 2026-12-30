@@ -332,10 +332,6 @@ services:
         logo: "https://cdn.brhd.io/cdn/icons/cloudbeaver.svg"
         tag: "db"
         url: "https://cb.brhd.io"
-      - name: "CouchDB"
-        logo: "https://cdn.brhd.io/cdn/icons/couchdb.svg"
-        tag: "db"
-        url: "https://couch-db.brhd.io/_utils"
   - name: "Utilities"
     icon: "fas fa-gears"
     items:

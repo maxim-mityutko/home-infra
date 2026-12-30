@@ -101,7 +101,6 @@ The current wave plan was created with these criteria:
 | pairdrop | 11 | Light extras wave. |
 | x-extras-shared | 11 | Light extras wave with shared resources. |
 | code-server | 12 | Heavier/stateful extras wave. |
-| couchdb | 12 | Heavier/stateful extras wave. |
 | gitea | 12 | Heavier/stateful extras wave. |
 | meshcentral | 12 | Heavier/stateful extras wave. |
 | miniflux | 12 | Heavier/stateful extras wave. |
