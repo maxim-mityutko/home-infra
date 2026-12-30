@@ -34,13 +34,7 @@
             "id": "gemma4:31b",
             "name": "gemma4:31b",
             "reasoning": true,
-            "input": ["text"]
-          },
-          {
-            "id": "nemotron-3-nano:30b",
-            "name": "nemotron-3-nano:30b",
-            "reasoning": true,
-            "input": ["text"]
+            "input": ["text", "image"]
           },
           {
             "id": "nemotron-3-ultra",
@@ -49,10 +43,10 @@
             "input": ["text"]
           },
           {
-            "id": "nemotron-3-super",
-            "name": "nemotron-3-super",
+            "id": "nemotron-3.5-super",
+            "name": "nemotron-3.5-super",
             "reasoning": true,
-            "input": ["text"]
+            "input": ["text", "image"]
           }
         ]
       }
@@ -65,11 +59,11 @@
       "userTimezone": "Europe/Amsterdam",
       "thinkingDefault": "medium",
       "reasoningDefault": "off",
-      "utilityModel": "openai/gpt-5.6-luna",
+      "utilityModel": "openai/gpt-6-luna",
       "model": {
-        "primary": "openai/gpt-5.6-terra",
+        "primary": "openai/gpt-6.2-sol",
         "fallbacks": [
-          "ollama/nemotron-3-super",
+          "ollama/nemotron-3.5-super",
           "ollama/nemotron-3-ultra"
         ]
       },
@@ -111,7 +105,7 @@
         },
         "skills": ["bitwarden", "github-app-token", "github"],
         "model": {
-          "primary": "ollama/nemotron-3-super",
+          "primary": "ollama/nemotron-3.5-super",
           "fallbacks": [
             "ollama/nemotron-3-ultra"
           ]
@@ -128,7 +122,7 @@
           "mentionPatterns": ["@tinny"]
         },
         "skills": [],
-        "model": "ollama/nemotron-3-nano:30b",
+        "model": "ollama/gemma4:31b",
         "thinkingDefault": "off"
       }
     }
