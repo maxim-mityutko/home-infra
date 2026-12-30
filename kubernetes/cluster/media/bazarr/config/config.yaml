@@ -1,0 +1,69 @@
+analytics:
+  enabled: false
+auth:
+  type: "oidc"
+  oidc_issuer: "https://auth.brhd.io/application/o/bazarr/"
+  oidc_redirect_uri: "https://bazarr.brhd.io/auth/oidc/callback"
+  oidc_allowed_subjects:
+    - "86c027115e7cc89850fbf6075de29a2ee6ae382c69fc3fc015032bd2adb366ae"
+    - "cf4706fcef259c63fac388c9a2984cc587e26d2dad356266237214aec94db824"
+backup:
+  frequency: Manually
+cors:
+  enabled: false
+general:
+  adaptive_searching_delay: 2w
+  auto_update: false
+  concurrent_jobs: 4
+  debug: false
+  default_und_audio_lang: en
+  default_und_embedded_subtitles_lang: en
+  enabled_providers:
+    - opensubtitlescom
+  hi_extension: sdh
+  hostname: bazarr.brhd.io
+  ip: 0.0.0.0
+  movie_default_enabled: true
+  movie_default_profile: 1
+  page_size_manual_search: 10
+  parse_embedded_audio_track: true
+  serie_default_enabled: true
+  serie_default_profile: 1
+  use_embedded_subs: true
+  use_jellyfin: true
+  use_radarr: true
+  use_sonarr: true
+jellyfin:
+  movie_library:
+    - Movies
+  movie_library_ids:
+    - f137a2dd21bbc1b99aa5c0f6bf02a805
+  series_library:
+    - Shows
+  series_library_ids:
+    - a656b907eb3a73532e40e44b968d0225
+  update_movie_library: true
+  update_series_library: true
+  url: http://jellyfin.media.svc.cluster.local
+opensubtitlescom:
+  include_ai_translated: false
+  include_machine_translated: false
+  use_hash: true
+radarr:
+  base_url: ''
+  full_update_hour: 5
+  ip: radarr.media.svc.cluster.local
+  only_monitored: true
+  port: 80
+sonarr:
+  base_url: ''
+  episodes_sync: 60
+  ip: sonarr.media.svc.cluster.local
+  only_monitored: true
+  port: 80
+subsync:
+  subsync_movie_threshold: 70
+  subsync_threshold: 90
+  use_subsync: true
+  use_subsync_movie_threshold: true
+  use_subsync_threshold: true

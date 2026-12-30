@@ -90,6 +90,7 @@ The current wave plan was created with these criteria:
 | speedtest | 9 | Monitoring-only wave; kept separate from smart-home. |
 | x-monitoring-shared | 9 | Monitoring-only wave; kept separate from smart-home. |
 | frigate | 10 | Smart-home wave. |
+| govee2mqtt | 10 | Smart-home wave. |
 | home-assistant | 10 | Smart-home wave. |
 | mosquitto | 10 | Smart-home wave. |
 | zigbee2mqtt | 10 | Smart-home wave. |

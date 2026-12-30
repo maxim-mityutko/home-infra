@@ -58,7 +58,7 @@ server:
         main:
           image:
             repository: ghcr.io/immich-app/immich-server
-            tag: v3.4.2 # Use <tag>-cuda for NVidia GPUs
+            tag: v4.0.1 # Use <tag>-cuda for NVidia GPUs
           resources:
             requests:
               cpu: 200m
@@ -95,8 +95,6 @@ server:
         - host: photos.brhd.io
           paths:
             - path: "/"
-  nodeSelector:
-    kubernetes.io/gpu: intel
 
 machine-learning:
   enabled: true
@@ -106,9 +104,9 @@ machine-learning:
         main:
           image:
             repository: ghcr.io/immich-app/immich-machine-learning
-            tag: v3.4.1-openvino # Use <tag>-cuda for NVidia GPUs
+            tag: v4.0.1-openvino # Use <tag>-cuda for NVidia GPUs
           env:
-            MACHINE_LEARNING_REQUEST_THREADS: "2"
+            MACHINE_LEARNING_REQUEST_THREADS: "1"
           resources:
             requests:
               cpu: 100m

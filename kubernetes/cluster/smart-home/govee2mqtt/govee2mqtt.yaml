@@ -1,0 +1,100 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: govee2mqtt
+  namespace: smart-home
+  labels:
+    app.kubernetes.io/name: govee2mqtt
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  revisionHistoryLimit: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: govee2mqtt
+  template:
+    metadata:
+      annotations:
+        k8s.v1.cni.cncf.io/networks: |
+          [
+            {
+              "name": "macvlan-pub-network",
+              "namespace": "kube-system",
+              "mac": "ae:46:c0:d1:f4:e2",
+              "ips": ["192.168.1.16/24"]
+            }
+          ]
+      labels:
+        app.kubernetes.io/name: govee2mqtt
+    spec:
+      securityContext:
+        fsGroup: 1000
+      initContainers:
+        - name: init-routing
+          image: busybox:1.38
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: govee2mqtt
+          command:
+            - sh
+            - -ec
+            - |
+              ip route replace "$ROUTE_SUBNET" via "$ROUTE_GATEWAY" dev net1
+              echo "Configured LAN route via net1"
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+              add: ["NET_ADMIN"]
+          resources:
+            requests:
+              cpu: 5m
+              memory: 4Mi
+            limits:
+              cpu: 50m
+              memory: 16Mi
+      containers:
+        - name: govee2mqtt
+          image: ghcr.io/wez/govee2mqtt:2026.03.25-ab9deb66
+          envFrom:
+            - configMapRef:
+                name: govee2mqtt
+            - secretRef:
+                name: govee2mqtt
+          ports:
+            - name: http
+              containerPort: 8056
+              protocol: TCP
+          resources:
+            requests:
+              cpu: 5m
+              memory: 1Mi
+            limits:
+              memory: 5Mi
+          readinessProbe:
+            tcpSocket:
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          volumeMounts:
+            - name: data
+              mountPath: /data
+      volumes:
+        - name: data
+          emptyDir: {}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: govee2mqtt
+  namespace: smart-home
+  labels:
+    app.kubernetes.io/name: govee2mqtt
+data:
+  GOVEE_MQTT_HOST: "mqtt.smart-home.svc.cluster.local."
+  GOVEE_MQTT_PORT: "1883"
+  GOVEE_LAN_NO_MULTICAST: "true"
+  GOVEE_TEMPERATURE_SCALE: "C"
+  TZ: Europe/Amsterdam

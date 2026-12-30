@@ -36,7 +36,7 @@ the parent application with [/kubernetes/app-of-apps.yaml](./kubernetes/app-of-a
   * Storage:
     1. (ProxMox System) SSD Samsung 840 Pro 256GB x2
     2. (Master Nodes) SSD Samsung 860 Evo 1TB
-    3. (Worker Nodes) SSD Crucial BX500 1TB
+    3. (Worker Nodes) Intel SSD DC S3710 400GB
     4. (NAS) SSD Crucial BX500 1TB x2
     5. (NAS) HDD Seagate IronWolf Pro NAS 12TB x3
   * Virtual Machines:
@@ -157,6 +157,7 @@ runbook.
 | **Tuya Gateway**   | Lightweight gateway for Tuya / Smartlife                                        |                     [repo](https://github.com/maxim-mityutko/tuya-gateway)                     |            [docker](https://hub.docker.com/r/beerhead/tuya-gateway)            |
 | **Home Assistant** | Central control system for smart home with a focus on local control and privacy | [docs](https://www.home-assistant.io/docs/)<br/>[repo](https://github.com/home-assistant/core) | [docker](https://github.com/home-assistant/core/pkgs/container/home-assistant) |
 | **Mosquitto**      | An open source MQTT broker                                                      | [docs](https://mosquitto.org/documentation/)<br/>[repo](https://github.com/eclipse/mosquitto)  |              [docker](https://hub.docker.com/_/eclipse-mosquitto)              |
+| **Govee2MQTT** | Govee device bridge for Home Assistant via MQTT | [repo](https://github.com/wez/govee2mqtt)<br/>[docs](https://github.com/wez/govee2mqtt/blob/main/docs/CONFIG.md) | [docker](https://github.com/wez/govee2mqtt/pkgs/container/govee2mqtt) |
 | **Grott**          | Growatt proxy that publishes inverter telemetry to MQTT                         | [repo](https://github.com/johanmeijer/grott)                                                     | [docker](https://hub.docker.com/r/ledidobe/grott)                              |
 | **Frigate**        | Open source NVR built around real-time AI object detection                      |   [docs](https://docs.frigate.video)<br/>[repo](https://github.com/blakeblackshear/frigate)    |    [helm](https://github.com/blakeblackshear/blakeshome-charts/tree/master)    |
 | **Zigbee2MQTT**    | Zigbee to MQTT bridge                                                           |      [docs](https://www.zigbee2mqtt.io)<br/>[repo](https://github.com/Koenkk/zigbee2mqtt)      |             [docker](https://hub.docker.com/r/koenkk/zigbee2mqtt)              |

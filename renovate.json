@@ -13,8 +13,8 @@
   "hostRules": [
     {
       "matchHost": "ghcr.io",
-      "concurrentRequestLimit": 3,
-      "maxRequestsPerSecond": 2
+      "concurrentRequestLimit": 1,
+      "maxRequestsPerSecond": 0.25
     }
   ],
   "kubernetes": {

@@ -71,7 +71,7 @@ spec:
       restartPolicy: Always
       containers:
         - name: syncthing
-          image: ghcr.io/linuxserver/syncthing:2.1.7
+          image: ghcr.io/linuxserver/syncthing:2.2.0
           resources:
             requests:
               memory: 300Mi
