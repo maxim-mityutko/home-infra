@@ -124,7 +124,7 @@ helmCharts:
           time:
             DEFAULT_UI_LOCATION: Europe/Amsterdam
           storage:
-            STORAGE_TYPE: local # could have used `minio`, but then it makes sense to replace CouchDB for Obsidian
+            STORAGE_TYPE: local
           actions:
             ENABLED: false
           # Render HTML documents instead of showing raw file contents
