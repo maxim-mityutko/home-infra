@@ -34,7 +34,7 @@ the parent application with [/kubernetes/app-of-apps.yaml](./kubernetes/app-of-a
     1. SATA Controller - 2 Port: JMB58x - M.2 M+B Key
     2. SATA Controller - 6 port: ASM1166 - M.2 M Key
   * Storage:
-    1. (ProxMox System) SSD Samsung 840 Pro 256GB x2
+    1. (ProxMox System) Intel SSD DC S3710 200GB x2
     2. (Master Nodes) SSD Samsung 860 Evo 1TB
     3. (Worker Nodes) Intel SSD DC S3710 400GB
     4. (NAS) SSD Crucial BX500 1TB x2
