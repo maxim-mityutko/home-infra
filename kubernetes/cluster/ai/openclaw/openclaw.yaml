@@ -43,6 +43,44 @@ spec:
         seccompProfile:
           type: RuntimeDefault
       initContainers:
+        - name: init-permissions
+          image: busybox:1.38
+          imagePullPolicy: IfNotPresent
+          command:
+            - sh
+            - -ec
+            - |
+              echo "Restoring private OpenClaw directory permissions after fsGroup setup"
+              for dir in /state /state/logs /state/tmp; do
+                if [ -L "$dir" ]; then
+                  echo "Refusing to follow symlink: $dir" >&2
+                  exit 1
+                fi
+                mkdir -p "$dir"
+                chown 1000:1000 "$dir"
+                chmod 0700 "$dir"
+              done
+          securityContext:
+            runAsUser: 0
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
+              add:
+                - CHOWN
+                - DAC_OVERRIDE
+                - FOWNER
+          resources:
+            requests:
+              memory: 8Mi
+              cpu: 10m
+            limits:
+              memory: 32Mi
+              cpu: 100m
+          volumeMounts:
+            - name: openclaw-data-iscsi
+              mountPath: /state
         - name: init-config
           image: busybox:1.38
           imagePullPolicy: IfNotPresent
