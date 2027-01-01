@@ -24,7 +24,7 @@
 
   "models": {
     "providers": {
-      "ollama": {
+      "ollama-cloud": {
         "baseUrl": "https://ollama.com",
         "apiKey": "OLLAMA_API_KEY",
         "api": "ollama",
@@ -63,12 +63,9 @@
       "model": {
         "primary": "openai/gpt-6.2-sol",
         "fallbacks": [
-          "ollama/nemotron-3.5-super",
-          "ollama/nemotron-3-ultra"
+          "ollama-cloud/nemotron-3.5-super",
+          "ollama-cloud/nemotron-3-ultra"
         ]
-      },
-      "heartbeat": {
-        "agentId": "main"
       },
       "systemAgent": {
         "agentId": "main"
@@ -105,9 +102,9 @@
         },
         "skills": ["bitwarden", "github-app-token", "github"],
         "model": {
-          "primary": "ollama/nemotron-3.5-super",
+          "primary": "ollama-cloud/nemotron-3.5-super",
           "fallbacks": [
-            "ollama/nemotron-3-ultra"
+            "ollama-cloud/nemotron-3-ultra"
           ]
         },
         "fastModeDefault": true,
@@ -122,7 +119,7 @@
           "mentionPatterns": ["@tinny"]
         },
         "skills": [],
-        "model": "ollama/gemma4:31b",
+        "model": "ollama-cloud/gemma4:31b",
         "thinkingDefault": "off"
       }
     }
@@ -197,7 +194,8 @@
       "memory-wiki",
       "codex",
       "discord",
-      "openai"
+      "openai",
+      "skill-workshop"
     ],
     "deny": [],
     "entries": {
@@ -205,11 +203,6 @@
         "enabled": true
       },
       "memory-core": {
-        "config": {
-          "dreaming": {
-            "enabled": true
-          }
-        },
         "enabled": true
       },
       "active-memory": {
@@ -238,21 +231,17 @@
           "obsidian": {
             "enabled": true,
             "useOfficialCli": false,
-            "vaultName": "OpenClaw Wiki",
-            "openAfterWrites": false
+            "vaultName": "OpenClaw Wiki"
           },
           "bridge": {
             "enabled": true,
             "readMemoryArtifacts": true,
-            "indexDreamReports": true,
             "indexDailyNotes": true,
             "indexMemoryRoot": true,
             "followMemoryEvents": true
           },
           "ingest": {
-            "autoCompile": true,
-            "maxConcurrentJobs": 1,
-            "allowUrlIngest": true
+            "autoCompile": true
           },
           "search": {
             "backend": "shared",
@@ -262,7 +251,6 @@
             "includeCompiledDigestPrompt": false
           },
           "render": {
-            "preserveHumanBlocks": true,
             "createBacklinks": true,
             "createDashboards": false
           }
@@ -538,7 +526,9 @@
   "meta": {
     "migrations": {
       "modelPolicyAllowlist": true,
-      "utilityModelSeparation": true
+      "utilityModelSeparation": true,
+      "skillLibraryToolSplit": true,
+      "skillWorkshopPlugin": true
     }
   }
 }
