@@ -5,7 +5,7 @@ resources:
   - dns-endpoint.yaml
   - cold-start-placeholder.yaml
   - scaler.yaml
-  - ingress-web.yaml
+  - ingress.yaml
 helmCharts:
   - name: victoria-logs-mcp
     namespace: ai
@@ -43,29 +43,6 @@ helmCharts:
           memory: 75Mi
         limits:
           memory: 150Mi
-      ingress:
-        enabled: true
-        annotations:
-          kubernetes.io/ingress.class: public
-          cert-manager.io/cluster-issuer: lets-encrypt
-          nginx.ingress.kubernetes.io/auth-url: >-
-            http://authentik-outpost-embedded.default.svc.cluster.local.:9000/outpost.goauthentik.io/auth/nginx
-          nginx.ingress.kubernetes.io/auth-snippet: |
-            proxy_set_header X-Forwarded-Host mcp.vl.brhd.io;
-            proxy_set_header Authorization $http_authorization;
-          # Only the Authentik subrequest needs the client credentials.
-          nginx.ingress.kubernetes.io/configuration-snippet: |
-            proxy_set_header Authorization "";
-            proxy_set_header Cookie "";
-        hosts:
-          - host: mcp.vl.brhd.io
-            paths:
-              - path: /mcp
-                pathType: Exact
-        tls:
-          - secretName: mcp-vl-brhd-io-tls
-            hosts:
-              - mcp.vl.brhd.io
       route:
         enabled: false
       livenessProbe:
@@ -85,11 +62,3 @@ patches:
       - op: add
         path: /spec/revisionHistoryLimit
         value: 1
-  - target:
-      group: networking.k8s.io
-      kind: Ingress
-      name: vl-mcp
-    patch: |-
-      - op: replace
-        path: /spec/rules/0/http/paths/0/backend/service/name
-        value: keda-http-interceptor

@@ -1,0 +1,348 @@
+diff --git a/kubernetes/cluster/ai/victoria-logs-mcp/ingress-web.yaml b/kubernetes/cluster/ai/victoria-logs-mcp/ingress-web.yaml
+deleted file mode 100644
+index c7eacc9..0000000
+--- a/kubernetes/cluster/ai/victoria-logs-mcp/ingress-web.yaml
++++ /dev/null
+@@ -1,36 +0,0 @@
+----
+-apiVersion: networking.k8s.io/v1
+-kind: Ingress
+-metadata:
+-  name: vl-mcp-web
+-  namespace: ai
+-  labels:
+-    app.kubernetes.io/name: vl-mcp
+-  annotations:
+-    kubernetes.io/ingress.class: public
+-    nginx.ingress.kubernetes.io/auth-url: >-
+-      http://authentik-outpost-embedded.default.svc.cluster.local.:9000/outpost.goauthentik.io/auth/nginx
+-    nginx.ingress.kubernetes.io/auth-signin: >-
+-      https://mcp.vl.brhd.io/outpost.goauthentik.io/start?rd=$scheme://mcp.vl.brhd.io$escaped_request_uri
+-    nginx.ingress.kubernetes.io/auth-snippet: |
+-      proxy_set_header X-Forwarded-Host mcp.vl.brhd.io;
+-    nginx.ingress.kubernetes.io/configuration-snippet: |
+-      proxy_set_header Authorization "";
+-      proxy_set_header Cookie "";
+-spec:
+-  # The Helm ingress owns the certificate and the exact /mcp route.
+-  rules:
+-    - host: mcp.vl.brhd.io
+-      http:
+-        paths:
+-          - path: /
+-            pathType: Prefix
+-            backend:
+-              service:
+-                name: keda-http-interceptor
+-                port:
+-                  number: 8080
+-  tls:
+-    - hosts:
+-        - mcp.vl.brhd.io
+-      secretName: mcp-vl-brhd-io-tls
+diff --git a/kubernetes/cluster/ai/victoria-logs-mcp/ingress.yaml b/kubernetes/cluster/ai/victoria-logs-mcp/ingress.yaml
+new file mode 100644
+index 0000000..3f533c8
+--- /dev/null
++++ b/kubernetes/cluster/ai/victoria-logs-mcp/ingress.yaml
+@@ -0,0 +1,71 @@
++---
++apiVersion: networking.k8s.io/v1
++kind: Ingress
++metadata:
++  name: vl-mcp-web
++  namespace: ai
++  labels:
++    app.kubernetes.io/name: vl-mcp
++  annotations:
++    kubernetes.io/ingress.class: public
++    nginx.ingress.kubernetes.io/auth-url: >-
++      http://authentik-outpost-embedded.default.svc.cluster.local.:9000/outpost.goauthentik.io/auth/nginx
++    nginx.ingress.kubernetes.io/auth-signin: >-
++      https://mcp.vl.brhd.io/outpost.goauthentik.io/start?rd=$scheme://mcp.vl.brhd.io$escaped_request_uri
++    nginx.ingress.kubernetes.io/auth-snippet: |
++      proxy_set_header X-Forwarded-Host mcp.vl.brhd.io;
++    nginx.ingress.kubernetes.io/configuration-snippet: |
++      proxy_set_header Authorization "";
++      proxy_set_header Cookie "";
++spec:
++  rules:
++    - host: mcp.vl.brhd.io
++      http:
++        paths:
++          - path: /
++            pathType: Prefix
++            backend:
++              service:
++                name: keda-http-interceptor
++                port:
++                  number: 8080
++  tls:
++    - hosts:
++        - mcp.vl.brhd.io
++      secretName: mcp-vl-brhd-io-tls
++---
++apiVersion: networking.k8s.io/v1
++kind: Ingress
++metadata:
++  name: vl-mcp
++  namespace: ai
++  labels:
++    app.kubernetes.io/name: vl-mcp
++  annotations:
++    kubernetes.io/ingress.class: public
++    cert-manager.io/cluster-issuer: lets-encrypt
++    nginx.ingress.kubernetes.io/auth-url: >-
++      http://authentik-outpost-embedded.default.svc.cluster.local.:9000/outpost.goauthentik.io/auth/nginx
++    nginx.ingress.kubernetes.io/auth-snippet: |
++      proxy_set_header X-Forwarded-Host mcp.vl.brhd.io;
++      proxy_set_header Authorization $http_authorization;
++    # Only the Authentik subrequest needs the client credentials.
++    nginx.ingress.kubernetes.io/configuration-snippet: |
++      proxy_set_header Authorization "";
++      proxy_set_header Cookie "";
++spec:
++  rules:
++    - host: mcp.vl.brhd.io
++      http:
++        paths:
++          - path: /mcp
++            pathType: Exact
++            backend:
++              service:
++                name: keda-http-interceptor
++                port:
++                  number: 8080
++  tls:
++    - hosts:
++        - mcp.vl.brhd.io
++      secretName: mcp-vl-brhd-io-tls
+diff --git a/kubernetes/cluster/ai/victoria-logs-mcp/kustomization.yaml b/kubernetes/cluster/ai/victoria-logs-mcp/kustomization.yaml
+index c21e7e2..ddaf492 100644
+--- a/kubernetes/cluster/ai/victoria-logs-mcp/kustomization.yaml
++++ b/kubernetes/cluster/ai/victoria-logs-mcp/kustomization.yaml
+@@ -5,7 +5,7 @@ resources:
+   - dns-endpoint.yaml
+   - cold-start-placeholder.yaml
+   - scaler.yaml
+-  - ingress-web.yaml
++  - ingress.yaml
+ helmCharts:
+   - name: victoria-logs-mcp
+     namespace: ai
+@@ -43,29 +43,6 @@ helmCharts:
+           memory: 75Mi
+         limits:
+           memory: 150Mi
+-      ingress:
+-        enabled: true
+-        annotations:
+-          kubernetes.io/ingress.class: public
+-          cert-manager.io/cluster-issuer: lets-encrypt
+-          nginx.ingress.kubernetes.io/auth-url: >-
+-            http://authentik-outpost-embedded.default.svc.cluster.local.:9000/outpost.goauthentik.io/auth/nginx
+-          nginx.ingress.kubernetes.io/auth-snippet: |
+-            proxy_set_header X-Forwarded-Host mcp.vl.brhd.io;
+-            proxy_set_header Authorization $http_authorization;
+-          # Only the Authentik subrequest needs the client credentials.
+-          nginx.ingress.kubernetes.io/configuration-snippet: |
+-            proxy_set_header Authorization "";
+-            proxy_set_header Cookie "";
+-        hosts:
+-          - host: mcp.vl.brhd.io
+-            paths:
+-              - path: /mcp
+-                pathType: Exact
+-        tls:
+-          - secretName: mcp-vl-brhd-io-tls
+-            hosts:
+-              - mcp.vl.brhd.io
+       route:
+         enabled: false
+       livenessProbe:
+@@ -85,11 +62,3 @@ patches:
+       - op: add
+         path: /spec/revisionHistoryLimit
+         value: 1
+-  - target:
+-      group: networking.k8s.io
+-      kind: Ingress
+-      name: vl-mcp
+-    patch: |-
+-      - op: replace
+-        path: /spec/rules/0/http/paths/0/backend/service/name
+-        value: keda-http-interceptor
+diff --git a/kubernetes/cluster/ai/victoria-metrics-mcp/ingress-web.yaml b/kubernetes/cluster/ai/victoria-metrics-mcp/ingress-web.yaml
+deleted file mode 100644
+index 96b387a..0000000
+--- a/kubernetes/cluster/ai/victoria-metrics-mcp/ingress-web.yaml
++++ /dev/null
+@@ -1,36 +0,0 @@
+----
+-apiVersion: networking.k8s.io/v1
+-kind: Ingress
+-metadata:
+-  name: vm-mcp-web
+-  namespace: ai
+-  labels:
+-    app.kubernetes.io/name: vm-mcp
+-  annotations:
+-    kubernetes.io/ingress.class: public
+-    nginx.ingress.kubernetes.io/auth-url: >-
+-      http://authentik-outpost-embedded.default.svc.cluster.local.:9000/outpost.goauthentik.io/auth/nginx
+-    nginx.ingress.kubernetes.io/auth-signin: >-
+-      https://mcp.vm.brhd.io/outpost.goauthentik.io/start?rd=$scheme://mcp.vm.brhd.io$escaped_request_uri
+-    nginx.ingress.kubernetes.io/auth-snippet: |
+-      proxy_set_header X-Forwarded-Host mcp.vm.brhd.io;
+-    nginx.ingress.kubernetes.io/configuration-snippet: |
+-      proxy_set_header Authorization "";
+-      proxy_set_header Cookie "";
+-spec:
+-  # The Helm ingress owns the certificate and the exact /mcp route.
+-  rules:
+-    - host: mcp.vm.brhd.io
+-      http:
+-        paths:
+-          - path: /
+-            pathType: Prefix
+-            backend:
+-              service:
+-                name: keda-http-interceptor
+-                port:
+-                  number: 8080
+-  tls:
+-    - hosts:
+-        - mcp.vm.brhd.io
+-      secretName: mcp-vm-brhd-io-tls
+diff --git a/kubernetes/cluster/ai/victoria-metrics-mcp/ingress.yaml b/kubernetes/cluster/ai/victoria-metrics-mcp/ingress.yaml
+new file mode 100644
+index 0000000..de3e4c7
+--- /dev/null
++++ b/kubernetes/cluster/ai/victoria-metrics-mcp/ingress.yaml
+@@ -0,0 +1,71 @@
++---
++apiVersion: networking.k8s.io/v1
++kind: Ingress
++metadata:
++  name: vm-mcp-web
++  namespace: ai
++  labels:
++    app.kubernetes.io/name: vm-mcp
++  annotations:
++    kubernetes.io/ingress.class: public
++    nginx.ingress.kubernetes.io/auth-url: >-
++      http://authentik-outpost-embedded.default.svc.cluster.local.:9000/outpost.goauthentik.io/auth/nginx
++    nginx.ingress.kubernetes.io/auth-signin: >-
++      https://mcp.vm.brhd.io/outpost.goauthentik.io/start?rd=$scheme://mcp.vm.brhd.io$escaped_request_uri
++    nginx.ingress.kubernetes.io/auth-snippet: |
++      proxy_set_header X-Forwarded-Host mcp.vm.brhd.io;
++    nginx.ingress.kubernetes.io/configuration-snippet: |
++      proxy_set_header Authorization "";
++      proxy_set_header Cookie "";
++spec:
++  rules:
++    - host: mcp.vm.brhd.io
++      http:
++        paths:
++          - path: /
++            pathType: Prefix
++            backend:
++              service:
++                name: keda-http-interceptor
++                port:
++                  number: 8080
++  tls:
++    - hosts:
++        - mcp.vm.brhd.io
++      secretName: mcp-vm-brhd-io-tls
++---
++apiVersion: networking.k8s.io/v1
++kind: Ingress
++metadata:
++  name: vm-mcp
++  namespace: ai
++  labels:
++    app.kubernetes.io/name: vm-mcp
++  annotations:
++    kubernetes.io/ingress.class: public
++    cert-manager.io/cluster-issuer: lets-encrypt
++    nginx.ingress.kubernetes.io/auth-url: >-
++      http://authentik-outpost-embedded.default.svc.cluster.local.:9000/outpost.goauthentik.io/auth/nginx
++    nginx.ingress.kubernetes.io/auth-snippet: |
++      proxy_set_header X-Forwarded-Host mcp.vm.brhd.io;
++      proxy_set_header Authorization $http_authorization;
++    # Only the Authentik subrequest needs the client credentials.
++    nginx.ingress.kubernetes.io/configuration-snippet: |
++      proxy_set_header Authorization "";
++      proxy_set_header Cookie "";
++spec:
++  rules:
++    - host: mcp.vm.brhd.io
++      http:
++        paths:
++          - path: /mcp
++            pathType: Exact
++            backend:
++              service:
++                name: keda-http-interceptor
++                port:
++                  number: 8080
++  tls:
++    - hosts:
++        - mcp.vm.brhd.io
++      secretName: mcp-vm-brhd-io-tls
+diff --git a/kubernetes/cluster/ai/victoria-metrics-mcp/kustomization.yaml b/kubernetes/cluster/ai/victoria-metrics-mcp/kustomization.yaml
+index dca9c55..e83971a 100644
+--- a/kubernetes/cluster/ai/victoria-metrics-mcp/kustomization.yaml
++++ b/kubernetes/cluster/ai/victoria-metrics-mcp/kustomization.yaml
+@@ -5,7 +5,7 @@ resources:
+   - dns-endpoint.yaml
+   - cold-start-placeholder.yaml
+   - scaler.yaml
+-  - ingress-web.yaml
++  - ingress.yaml
+ helmCharts:
+   - name: victoria-metrics-mcp
+     namespace: ai
+@@ -51,29 +51,6 @@ helmCharts:
+           memory: 500Mi
+         limits:
+           memory: 750Mi
+-      ingress:
+-        enabled: true
+-        annotations:
+-          kubernetes.io/ingress.class: public
+-          cert-manager.io/cluster-issuer: lets-encrypt
+-          nginx.ingress.kubernetes.io/auth-url: >-
+-            http://authentik-outpost-embedded.default.svc.cluster.local.:9000/outpost.goauthentik.io/auth/nginx
+-          nginx.ingress.kubernetes.io/auth-snippet: |
+-            proxy_set_header X-Forwarded-Host mcp.vm.brhd.io;
+-            proxy_set_header Authorization $http_authorization;
+-          # Only the Authentik subrequest needs the client credentials.
+-          nginx.ingress.kubernetes.io/configuration-snippet: |
+-            proxy_set_header Authorization "";
+-            proxy_set_header Cookie "";
+-        hosts:
+-          - host: mcp.vm.brhd.io
+-            paths:
+-              - path: /mcp
+-                pathType: Exact
+-        tls:
+-          - secretName: mcp-vm-brhd-io-tls
+-            hosts:
+-              - mcp.vm.brhd.io
+       route:
+         enabled: false
+       livenessProbe:
+@@ -101,11 +78,3 @@ patches:
+       - op: add
+         path: /spec/revisionHistoryLimit
+         value: 1
+-  - target:
+-      group: networking.k8s.io
+-      kind: Ingress
+-      name: vm-mcp
+-    patch: |-
+-      - op: replace
+-        path: /spec/rules/0/http/paths/0/backend/service/name
+-        value: keda-http-interceptor
