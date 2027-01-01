@@ -138,8 +138,9 @@ spec:
           image: ghcr.io/maxim-mityutko/openclaw-docker:v2026.12.24.0
           command:
             - node
-            - -e
-            - "setInterval(() => {}, 60000)"
+            - /app/dist/index.js
+            - gateway
+            - run
           ports:
             - name: gateway
               containerPort: 18789
@@ -156,6 +157,15 @@ spec:
             limits:
               memory: 8Gi
               cpu: 2000m
+          livenessProbe:
+            exec:
+              command:
+                - node
+                - -e
+                - "require('http').get('http://127.0.0.1:18789/healthz', r => process.exit(r.statusCode < 400 ? 0 : 1)).on('error', () => process.exit(1))"
+            initialDelaySeconds: 60
+            periodSeconds: 30
+            timeoutSeconds: 10
           readinessProbe:
             exec:
               command:
