@@ -5,6 +5,7 @@ resources:
   - dns-endpoint.yaml
   - cold-start-placeholder.yaml
   - scaler.yaml
+  - ingress-web.yaml
 helmCharts:
   - name: victoria-logs-mcp
     namespace: ai
@@ -44,15 +45,23 @@ helmCharts:
           memory: 150Mi
       ingress:
         enabled: true
-        # TODO: tighten the security for the MCP server
         annotations:
           kubernetes.io/ingress.class: public
           cert-manager.io/cluster-issuer: lets-encrypt
+          nginx.ingress.kubernetes.io/auth-url: >-
+            http://authentik-outpost-embedded.default.svc.cluster.local.:9000/outpost.goauthentik.io/auth/nginx
+          nginx.ingress.kubernetes.io/auth-snippet: |
+            proxy_set_header X-Forwarded-Host mcp.vl.brhd.io;
+            proxy_set_header Authorization $http_authorization;
+          # Only the Authentik subrequest needs the client credentials.
+          nginx.ingress.kubernetes.io/configuration-snippet: |
+            proxy_set_header Authorization "";
+            proxy_set_header Cookie "";
         hosts:
           - host: mcp.vl.brhd.io
             paths:
-              - path: /
-                pathType: ImplementationSpecific
+              - path: /mcp
+                pathType: Exact
         tls:
           - secretName: mcp-vl-brhd-io-tls
             hosts:

@@ -172,11 +172,17 @@
     "servers": {
       "victoria-logs": {
         "url": "https://mcp.vl.brhd.io/mcp",
-        "transport": "streamable-http"
+        "transport": "streamable-http",
+        "headers": {
+          "Authorization": "Basic ${VICTORIA_MCP_TOKEN}"
+        }
       },
       "victoria-metrics": {
         "url": "https://mcp.vm.brhd.io/mcp",
-        "transport": "streamable-http"
+        "transport": "streamable-http",
+        "headers": {
+          "Authorization": "Basic ${VICTORIA_MCP_TOKEN}"
+        }
       }
     }
   },

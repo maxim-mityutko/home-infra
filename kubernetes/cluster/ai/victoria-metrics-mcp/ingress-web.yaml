@@ -1,0 +1,36 @@
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: vm-mcp-web
+  namespace: ai
+  labels:
+    app.kubernetes.io/name: vm-mcp
+  annotations:
+    kubernetes.io/ingress.class: public
+    nginx.ingress.kubernetes.io/auth-url: >-
+      http://authentik-outpost-embedded.default.svc.cluster.local.:9000/outpost.goauthentik.io/auth/nginx
+    nginx.ingress.kubernetes.io/auth-signin: >-
+      https://mcp.vm.brhd.io/outpost.goauthentik.io/start?rd=$scheme://mcp.vm.brhd.io$escaped_request_uri
+    nginx.ingress.kubernetes.io/auth-snippet: |
+      proxy_set_header X-Forwarded-Host mcp.vm.brhd.io;
+    nginx.ingress.kubernetes.io/configuration-snippet: |
+      proxy_set_header Authorization "";
+      proxy_set_header Cookie "";
+spec:
+  # The Helm ingress owns the certificate and the exact /mcp route.
+  rules:
+    - host: mcp.vm.brhd.io
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: keda-http-interceptor
+                port:
+                  number: 8080
+  tls:
+    - hosts:
+        - mcp.vm.brhd.io
+      secretName: mcp-vm-brhd-io-tls
