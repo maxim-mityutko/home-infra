@@ -174,14 +174,14 @@
         "url": "https://mcp.vl.brhd.io/mcp",
         "transport": "streamable-http",
         "headers": {
-          "Authorization": "Basic ${VICTORIA_MCP_TOKEN}"
+          "Authorization": "Basic ${VICTORIA_MCP_CREDENTIALS}"
         }
       },
       "victoria-metrics": {
         "url": "https://mcp.vm.brhd.io/mcp",
         "transport": "streamable-http",
         "headers": {
-          "Authorization": "Basic ${VICTORIA_MCP_TOKEN}"
+          "Authorization": "Basic ${VICTORIA_MCP_CREDENTIALS}"
         }
       }
     }
