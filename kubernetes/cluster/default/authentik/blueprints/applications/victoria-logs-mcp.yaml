@@ -16,7 +16,7 @@ entries:
     identifiers:
       external_host: https://mcp.vl.brhd.io
     attrs:
-      name: "AI: VictoriaLogs"
+      name: "AI: VictoriaLogs MCP"
       mode: forward_single
       authorization_flow: !Find [authentik_flows.flow, [slug, default-provider-authorization-implicit-consent]]
       invalidation_flow: !Find [authentik_flows.flow, [slug, default-provider-invalidation-flow]]
