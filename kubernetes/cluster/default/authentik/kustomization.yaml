@@ -7,7 +7,9 @@ resources:
 configMapGenerator:
   - name: authentik-blueprints
     files:
-      - blueprints/applications/victoria-mcp.yaml
+      - blueprints/applications/victoria-logs-mcp.yaml
+      - blueprints/applications/victoria-metrics-mcp.yaml
+      - blueprints/service-accounts/openclaw.yaml
 helmCharts:
     - name: authentik
       namespace: default
