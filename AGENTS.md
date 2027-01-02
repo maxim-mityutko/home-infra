@@ -82,6 +82,15 @@ Use these conventions unless a nearby service has a stronger local pattern:
 - Hostnames generally use the public service name under `brhd.io`. Reuse nearby
   ingress patterns for annotations and authentication.
 
+## Authentik
+
+- Manage Authentik configuration declaratively through native blueprints under `kubernetes/cluster/default/authentik/blueprints/`.
+- Use a dedicated blueprint and ConfigMap per application. Maintain shared security groups and service accounts in their respective blueprints.
+- Follow existing blueprint patterns for naming, providers, access bindings, and explicit dependencies.
+- Register new ConfigMaps in both the blueprint Kustomization and Authentik Helm values.
+- Keep credentials out of blueprints and store application secrets using SealedSecrets.
+- Avoid manual Authentik configuration unless GitOps provisioning is unsupported. Document any required manual steps in the PR description.
+
 ## Editing Rules
 
 - Read nearby examples before changing manifests.
