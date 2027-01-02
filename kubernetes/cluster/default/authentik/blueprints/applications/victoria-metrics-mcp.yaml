@@ -4,13 +4,6 @@ version: 1
 metadata:
   name: Home Infrastructure - VictoriaMetrics MCP
 entries:
-  - model: authentik_core.group
-    id: mcp-victoria
-    identifiers:
-      name: mcp-victoria
-    attrs:
-      is_superuser: false
-
   - model: authentik_providers_proxy.proxyprovider
     id: vm-mcp-provider
     identifiers:
@@ -39,7 +32,7 @@ entries:
   - model: authentik_policies.policybinding
     identifiers:
       target: !KeyOf vm-mcp
-      group: !KeyOf mcp-victoria
+      group: !Find mcp-victoria
     attrs:
       order: 0
       enabled: true
