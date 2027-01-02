@@ -32,10 +32,16 @@ entries:
   - model: authentik_policies.policybinding
     identifiers:
       target: !KeyOf vl-mcp
-      group: !Find mcp-victoria
+      group: !Find [authentik_core.group, [name, mcp-victoria]]p-victoria
     attrs:
       order: 0
       enabled: true
       negate: false
       dry_run: false
       failure_result: false
+
+  - model: authentik_blueprints.metaapplyblueprint
+    attrs:
+      identifiers:
+        name: Home Infrastructure - Security Groups
+      required: true
