@@ -4,6 +4,12 @@ version: 1
 metadata:
   name: Home Infrastructure - VictoriaMetrics MCP
 entries:
+  - model: authentik_blueprints.metaapplyblueprint
+    attrs:
+      identifiers:
+        name: Home Infrastructure - Security Groups
+      required: true
+
   - model: authentik_providers_proxy.proxyprovider
     id: vm-mcp-provider
     identifiers:
@@ -32,16 +38,10 @@ entries:
   - model: authentik_policies.policybinding
     identifiers:
       target: !KeyOf vm-mcp
-      group: !Find [authentik_core.group, [name, mcp-victoria]]p-victoria
+      group: !Find [authentik_core.group, [name, mcp-victoria]]
     attrs:
       order: 0
       enabled: true
       negate: false
       dry_run: false
       failure_result: false
-
-  - model: authentik_blueprints.metaapplyblueprint
-    attrs:
-      identifiers:
-        name: Home Infrastructure - Security Groups
-      required: true
