@@ -1,0 +1,79 @@
+# yaml-language-server: $schema=https://goauthentik.io/blueprints/schema.json
+---
+version: 1
+metadata:
+  name: Home Infrastructure - Victoria MCP
+entries:
+  - model: authentik_core.group
+    id: mcp-victoria
+    identifiers:
+      name: mcp-victoria
+      is_superuser: false
+
+  - model: authentik_providers_proxy.proxyprovider
+    id: vm-mcp-provider
+    identifiers:
+      name: VictoriaMetrics MCP
+      external_host: https://mcp.vm.brhd.io
+    attrs:
+      mode: forward_single
+      authorization_flow: !Find [authentik_flows.flow, [slug, default-provider-authorization-implicit-consent]]
+      invalidation_flow: !Find [authentik_flows.flow, [slug, default-provider-invalidation-flow]]
+      intercept_header_auth: true
+      basic_auth_enabled: false
+      skip_path_regex: ""
+
+  - model: authentik_core.application
+    id: vm-mcp
+    identifiers:
+      slug: victoria-metrics-mcp
+      provider: !KeyOf vm-mcp-provider
+    attrs:
+      name: VictoriaMetrics MCP
+      meta_launch_url: https://mcp.vm.brhd.io
+      policy_engine_mode: all
+
+  - model: authentik_policies.policybinding
+    identifiers:
+      target: !KeyOf vm-mcp
+      group: !KeyOf mcp-victoria
+    attrs:
+      order: 0
+      enabled: true
+      negate: false
+      dry_run: false
+      failure_result: false
+
+  - model: authentik_providers_proxy.proxyprovider
+    id: vl-mcp-provider
+    identifiers:
+      name: VictoriaLogs MCP
+      external_host: https://mcp.vl.brhd.io
+    attrs:
+      mode: forward_single
+      authorization_flow: !Find [authentik_flows.flow, [slug, default-provider-authorization-implicit-consent]]
+      invalidation_flow: !Find [authentik_flows.flow, [slug, default-provider-invalidation-flow]]
+      intercept_header_auth: true
+      basic_auth_enabled: false
+      skip_path_regex: ""
+
+  - model: authentik_core.application
+    id: vl-mcp
+    identifiers:
+      slug: victoria-logs-mcp
+      provider: !KeyOf vl-mcp-provider
+    attrs:
+      name: VictoriaLogs MCP
+      meta_launch_url: https://mcp.vl.brhd.io
+      policy_engine_mode: all
+
+  - model: authentik_policies.policybinding
+    identifiers:
+      target: !KeyOf vl-mcp
+      group: !KeyOf mcp-victoria
+    attrs:
+      order: 0
+      enabled: true
+      negate: false
+      dry_run: false
+      failure_result: false
