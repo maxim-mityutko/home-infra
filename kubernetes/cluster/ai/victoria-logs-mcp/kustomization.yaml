@@ -5,6 +5,7 @@ resources:
   - dns-endpoint.yaml
   - cold-start-placeholder.yaml
   - scaler.yaml
+  - ingress.yaml
 helmCharts:
   - name: victoria-logs-mcp
     namespace: ai
@@ -42,21 +43,6 @@ helmCharts:
           memory: 75Mi
         limits:
           memory: 150Mi
-      ingress:
-        enabled: true
-        # TODO: tighten the security for the MCP server
-        annotations:
-          kubernetes.io/ingress.class: public
-          cert-manager.io/cluster-issuer: lets-encrypt
-        hosts:
-          - host: mcp.vl.brhd.io
-            paths:
-              - path: /
-                pathType: ImplementationSpecific
-        tls:
-          - secretName: mcp-vl-brhd-io-tls
-            hosts:
-              - mcp.vl.brhd.io
       route:
         enabled: false
       livenessProbe:
@@ -76,11 +62,3 @@ patches:
       - op: add
         path: /spec/revisionHistoryLimit
         value: 1
-  - target:
-      group: networking.k8s.io
-      kind: Ingress
-      name: vl-mcp
-    patch: |-
-      - op: replace
-        path: /spec/rules/0/http/paths/0/backend/service/name
-        value: keda-http-interceptor
