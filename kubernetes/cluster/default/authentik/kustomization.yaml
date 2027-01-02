@@ -23,6 +23,8 @@ helmCharts:
           configMaps:
             - authentik-application-victoria-metrics-mcp
             - authentik-application-victoria-logs-mcp
+            - authentik-service-accounts
+            - authentik-groups
         global:
           revisionHistoryLimit: 1
           deploymentStrategy: 

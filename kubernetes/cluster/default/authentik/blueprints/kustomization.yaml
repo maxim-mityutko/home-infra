@@ -15,6 +15,6 @@ configMapGenerator:
     files:
       - groups.yaml
   # Accounts
-  - name: authentik-accounts
+  - name: authentik-service-accounts
     files:
       - service-accounts.yaml
