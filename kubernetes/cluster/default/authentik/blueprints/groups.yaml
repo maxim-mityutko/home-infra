@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=https://goauthentik.io/blueprints/schema.json
+---
+version: 1
+metadata:
+  name: Home Infrastructure - Security Groups
+entries:
+  - model: authentik_core.group
+    id: mcp-victoria
+    identifiers:
+      name: mcp-victoria
+    attrs:
+      is_superuser: false
